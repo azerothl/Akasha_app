@@ -145,7 +145,7 @@ async function initTerminal() {
   const body = $('.terminal-body');
   if (!body) return;
 
-  let ver = 'v0.10.0';
+  let ver = $('.version-pill')?.textContent.trim() || '';
   try {
     const res = await fetch('api/latest.json');
     if (res.ok) {
@@ -159,13 +159,13 @@ async function initTerminal() {
     { delay: 900,  html: `<span class="t-success">✓</span> <span class="t-out">Akasha ${ver}</span>` },
     { delay: 1300, html: '' },
     { delay: 1500, html: '<span class="t-prompt">❯</span> <span class="t-cmd">akasha init --defaults</span>' },
-    { delay: 2400, html: '<span class="t-out">Embedded model · vault · data directory ready</span>' },
+    { delay: 2400, html: '<span class="t-out">Ollama if available, otherwise the embedded model · vault ready</span>' },
     { delay: 2800, html: '' },
     { delay: 3000, html: '<span class="t-prompt">❯</span> <span class="t-cmd">akasha start</span>' },
     { delay: 3800, html: '<span class="t-success">✓</span> <span class="t-out">Daemon listening on 127.0.0.1:3876</span>' },
     { delay: 4200, html: '' },
     { delay: 4400, html: '<span class="t-prompt">❯</span> <span class="t-cmd">akasha tui</span>' },
-    { delay: 5200, html: '<span class="t-info">→</span> <span class="t-out">Chat · Scheduled · Router · Doc · Tasks · Calendar · Memory</span>' },
+    { delay: 5200, html: '<span class="t-info">→</span> <span class="t-out">Chat · Scheduled returns · Router · Doc · Tasks · Calendar · Memory</span>' },
     { delay: 5600, html: '' },
     { delay: 5800, html: '<span class="t-prompt">❯</span> <span class="t-cursor"></span>' },
   ];
@@ -213,17 +213,20 @@ let activeFilter = 'all';
 
 async function loadSkills() {
   const grid = $('#skills-grid');
-  if (!grid) return;
+  const count = $('#catalog-skill-count');
+  if (!grid && !count) return;
 
   try {
     const res = await fetch('data/skills.json');
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     allSkills = await res.json();
+    if (count) count.textContent = String(allSkills.length);
+    if (!grid) return;
     renderSkills(allSkills);
     initSkillFilters();
     initSkillSearch();
   } catch (e) {
-    grid.innerHTML = '<div class="no-results"><p>Could not load skills.</p></div>';
+    if (grid) grid.innerHTML = '<div class="no-results"><p>Could not load skills.</p></div>';
   }
 }
 
@@ -316,11 +319,29 @@ function filterSkills() {
 }
 
 function initSkillFilters() {
+  const toolbar = $('.filter-btns');
+  if (!toolbar) return;
+  const categories = [...new Set(allSkills.map(skill => skill.category).filter(Boolean))]
+    .sort((left, right) => categoryLabel(left).localeCompare(categoryLabel(right)));
+  for (const category of ['all', ...categories]) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'filter-btn';
+    button.dataset.filter = category;
+    button.textContent = category === 'all' ? 'All' : categoryLabel(category);
+    button.classList.toggle('active', category === activeFilter);
+    button.setAttribute('aria-pressed', String(category === activeFilter));
+    toolbar.append(button);
+  }
+
   $$('.filter-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      $$('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
       activeFilter = btn.dataset.filter;
+      $$('.filter-btn').forEach(button => {
+        const selected = button === btn;
+        button.classList.toggle('active', selected);
+        button.setAttribute('aria-pressed', String(selected));
+      });
       filterSkills();
     });
   });
@@ -418,7 +439,7 @@ function renderReleases(releases, container, sidebar) {
     const oneLinerWin = 'powershell -ExecutionPolicy Bypass -c "irm https://raw.githubusercontent.com/azerothl/Akasha_app/main/scripts/get-akasha.ps1 | iex"';
     const oneLinerUnix = 'curl -sSL https://raw.githubusercontent.com/azerothl/Akasha_app/main/scripts/get-akasha.sh | bash';
     const downloadBlock = isLatest
-      ? `<div class="release-downloads reveal" id="downloads"><p class="release-downloads-note"><strong>One-line install:</strong> paste in your terminal — Windows: <code style="font-size:.85em">${oneLinerWin.replace(/"/g, '&quot;')}</code> · Linux/macOS: <code style="font-size:.85em">${oneLinerUnix}</code> (CPU embedded model; see <a href="docs.html#installation-cuda">CUDA build</a> for NVIDIA GPU).</p><p class="release-downloads-note">Or download the archive for your OS below. Full zip: Windows users double-click <code>INSTALL.cmd</code> after extracting; Linux/macOS run <code>chmod +x scripts/setup.sh &amp;&amp; ./scripts/setup.sh</code>. Do not use the &quot;Source code (zip)&quot; links on GitHub.</p><div class="release-asset-list">${assetLinks}</div></div>`
+      ? `<div class="release-downloads reveal"><p class="release-downloads-note"><strong>One-line install:</strong> paste in your terminal — Windows: <code style="font-size:.85em">${oneLinerWin.replace(/"/g, '&quot;')}</code> · Linux/macOS: <code style="font-size:.85em">${oneLinerUnix}</code> (CPU embedded model; see <a href="docs.html#installation-cuda">CUDA build</a> for NVIDIA GPU).</p><p class="release-downloads-note">Or download the archive for your OS below. Full zip: Windows users double-click <code>INSTALL.cmd</code> after extracting; Linux/macOS run <code>chmod +x scripts/setup.sh &amp;&amp; ./scripts/setup.sh</code>. Do not use the &quot;Source code (zip)&quot; links on GitHub.</p><div class="release-asset-list">${assetLinks}</div></div>`
       : (r.download_url ? `<a href="${r.download_url}" class="btn btn-outline btn-sm mt-md" target="_blank" rel="noopener">View release on GitHub</a>` : '');
     return `
     <div class="release-item reveal" id="release-${r.version.replace(/\./g, '-')}">
@@ -482,6 +503,36 @@ function iconFor(name) {
     'code': '💻',
     'calendar': '📅',
     'trending-up': '📈',
+    'network': '🕸️',
+    'layers': '🗂️',
+    'bar-chart': '📊',
+    'minimize-2': '↘️',
+    'container': '📦',
+    'calendar-check': '🗓️',
+    'bug': '🐞',
+    'package': '📦',
+    'git-branch': '🌿',
+    'book-marked': '📑',
+    'briefcase': '💼',
+    'component': '🧩',
+    'home': '🏠',
+    'layout': '🖼️',
+    'file-code': '📃',
+    'alert-circle': '⚠️',
+    'brain': '🧠',
+    'list-checks': '✅',
+    'book-open': '📖',
+    'github': '🐙',
+    'shield': '🛡️',
+    'message-circle': '💬',
+    'pen-tool': '✍️',
+    'library': '📚',
+    'sheet': '📋',
+    'database': '🗄️',
+    'table': '▦',
+    'palette': '🎨',
+    'search': '🔎',
+    'clipboard-list': '📝',
   };
   return icons[name] || '🔧';
 }
@@ -490,7 +541,8 @@ function categoryLabel(cat) {
   const labels = {
     information: 'Info', productivity: 'Productivity', utility: 'Utility',
     language: 'Language', media: 'Media', system: 'System',
-    development: 'Dev', finance: 'Finance',
+    development: 'Development', finance: 'Finance', design: 'Design',
+    research: 'Research', security: 'Security', home: 'Home',
   };
   return labels[cat] || cat;
 }

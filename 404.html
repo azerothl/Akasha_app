@@ -8,25 +8,27 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="/Akasha_app/css/style.css" />
+  <link rel="icon" href="/Akasha_app/assets/favicon.svg" type="image/svg+xml" />
+  <meta name="robots" content="noindex" />
 </head>
 <body>
 <nav id="navbar">
   <div class="nav-inner">
-    <a href="index.html" class="nav-logo">
+    <a href="/Akasha_app/index.html" class="nav-logo">
       <div class="nav-logo-icon" aria-hidden="true">✦</div>
       Akasha
     </a>
     <div class="nav-links">
-      <a href="index.html">Home</a>
-      <a href="skills.html">Skills</a>
-      <a href="plugins.html">Plugins</a>
-      <a href="docs.html">Docs</a>
-      <a href="compare.html">Compare</a>
-      <a href="releases.html">Releases</a>
+      <a href="/Akasha_app/index.html">Home</a>
+      <a href="/Akasha_app/skills.html">Skills</a>
+      <a href="/Akasha_app/plugins.html">Plugins</a>
+      <a href="/Akasha_app/docs.html">Docs</a>
+      <a href="/Akasha_app/compare.html">Compare</a>
+      <a href="/Akasha_app/releases.html">Releases</a>
     </div>
     <div class="nav-actions">
-      <a href="releases.html#downloads" class="btn btn-primary btn-sm">⬇ Download</a>
+      <a href="/Akasha_app/releases.html#downloads" class="btn btn-primary btn-sm">⬇ Download</a>
     </div>
     <button class="hamburger" aria-label="Toggle menu">
       <span></span><span></span><span></span>
@@ -34,12 +36,12 @@
   </div>
 </nav>
 <div class="mobile-menu">
-  <a href="index.html">🏠 Home</a>
-  <a href="skills.html">🧩 Skills</a>
-  <a href="plugins.html">🔌 Plugins</a>
-  <a href="docs.html">📖 Docs</a>
-  <a href="compare.html">⚖ Compare</a>
-  <a href="releases.html">📋 Releases</a>
+  <a href="/Akasha_app/index.html">🏠 Home</a>
+  <a href="/Akasha_app/skills.html">🧩 Skills</a>
+  <a href="/Akasha_app/plugins.html">🔌 Plugins</a>
+  <a href="/Akasha_app/docs.html">📖 Docs</a>
+  <a href="/Akasha_app/compare.html">⚖ Compare</a>
+  <a href="/Akasha_app/releases.html">📋 Releases</a>
 </div>
 
 <div class="center" style="min-height:100vh;padding-top:var(--nav-height);flex-direction:column;text-align:center;padding:var(--nav-height) 24px 48px;">
@@ -48,11 +50,58 @@
   <h2 style="margin-bottom:14px">Page not found</h2>
   <p style="max-width:380px;margin:0 auto 36px">The page you're looking for doesn't exist or has been moved.</p>
   <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
-    <a href="index.html" class="btn btn-primary">← Back to Home</a>
-    <a href="docs.html" class="btn btn-outline">📖 Documentation</a>
+    <a href="/Akasha_app/index.html" class="btn btn-primary">← Back to Home</a>
+    <a href="/Akasha_app/docs.html" class="btn btn-outline">📖 Documentation</a>
   </div>
 </div>
 
-<script src="js/main.js"></script>
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo">
+          <div class="nav-logo-icon" aria-hidden="true">✦</div>
+          Akasha
+        </div>
+        <p>A local-first personal assistant.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="/Akasha_app/index.html#features">Features</a></li>
+          <li><a href="/Akasha_app/compare.html">Compare</a></li>
+          <li><a href="/Akasha_app/skills.html">Skills Library</a></li>
+          <li><a href="/Akasha_app/plugins.html">Plugins</a></li>
+          <li><a href="/Akasha_app/releases.html">Releases</a></li>
+          <li><a href="/Akasha_app/releases.html#downloads">Download</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Docs</h4>
+        <ul>
+          <li><a href="/Akasha_app/docs.html#getting-started">Getting Started</a></li>
+          <li><a href="/Akasha_app/docs.html#skills-format">Skill format</a></li>
+          <li><a href="/Akasha_app/docs.html#configuration">Configuration</a></li>
+          <li><a href="/Akasha_app/docs.html#contributing">Contributing</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Community</h4>
+        <ul>
+          <li><a href="https://github.com/azerothl/Akasha_app" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://github.com/azerothl/Akasha_app/issues" target="_blank" rel="noopener">Report Issue</a></li>
+          <li><a href="https://github.com/azerothl/Akasha_app/discussions" target="_blank" rel="noopener">Discussions</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Akasha engine · <a href="https://github.com/azerothl/Akasha/blob/main/LICENSE">Apache-2.0</a></span>
+      <div class="footer-bottom-links">
+        <a href="/Akasha_app/privacy.html">Privacy &amp; site information</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="/Akasha_app/js/main.js"></script>
 </body>
 </html>
