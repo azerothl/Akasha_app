@@ -10,6 +10,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="canonical" href="https://azerothl.github.io/Akasha_app/skills.html" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Skills Library — Akasha" />
+  <meta property="og:description" content="Browse and install skills for Akasha — your privacy-first personal assistant." />
+  <meta property="og:url" content="https://azerothl.github.io/Akasha_app/skills.html" />
+  <meta property="og:image" content="https://azerothl.github.io/Akasha_app/assets/screenshots/v011-chat.jpg" />
 </head>
 <body>
 
@@ -29,7 +36,7 @@
       <a href="releases.html">Releases</a>
     </div>
     <div class="nav-actions">
-      <span class="version-pill" aria-label="Current version">v0.10.0</span>
+      <span class="version-pill" aria-label="Current version">v0.12.1</span>
       <a href="releases.html#downloads" class="btn btn-primary btn-sm">
         ⬇ Download
       </a>
@@ -57,7 +64,7 @@
       Extend Akasha with <span class="gradient-text">Skills</span>
     </h1>
     <p style="max-width: 520px; margin: 0 auto; font-size: 1rem;" class="animate-fade-up delay-2">
-      Browse available and upcoming skills. Ask the agent in chat to install from a URL or add files manually and reload.
+      Browse the available skills. Ask the agent in chat to install from a URL or add files manually and reload.
     </p>
     <p style="margin-top: 20px; font-size: 0.9rem; color: var(--text-muted);" class="animate-fade-up delay-3">
       Install skills via the chat (ask the agent to install from a URL) or copy files into your data folder and run <code>/skills reload</code>. To remove a skill, use <code>/skills uninstall &lt;name&gt;</code> in the chat.
@@ -74,17 +81,7 @@
         <span class="search-icon" aria-hidden="true">🔍</span>
         <input type="search" id="skill-search" placeholder="Search skills…" autocomplete="off" />
       </div>
-      <div class="filter-btns" role="group" aria-label="Filter by category">
-        <button class="filter-btn active" data-filter="all">All</button>
-        <button class="filter-btn" data-filter="productivity">Productivity</button>
-        <button class="filter-btn" data-filter="information">Information</button>
-        <button class="filter-btn" data-filter="utility">Utility</button>
-        <button class="filter-btn" data-filter="system">System</button>
-        <button class="filter-btn" data-filter="development">Dev</button>
-        <button class="filter-btn" data-filter="media">Media</button>
-        <button class="filter-btn" data-filter="finance">Finance</button>
-        <button class="filter-btn" data-filter="language">Language</button>
-      </div>
+      <div class="filter-btns" role="group" aria-label="Filter by category"></div>
     </div>
 
     <!-- Grid loaded by JS -->
@@ -146,7 +143,7 @@
           <div class="nav-logo-icon" aria-hidden="true">✦</div>
           Akasha
         </div>
-        <p>A privacy-first personal assistant. Official prebuilt binaries; engine source on GitHub (Apache-2.0).</p>
+        <p>A local-first personal assistant.</p>
       </div>
       <div class="footer-col">
         <h4>Product</h4>
@@ -163,8 +160,7 @@
         <h4>Docs</h4>
         <ul>
           <li><a href="docs.html#getting-started">Getting Started</a></li>
-          <li><a href="plugins.html">Plugins catalog</a></li>
-          <li><a href="docs.html#skills-api">Skills API</a></li>
+          <li><a href="docs.html#skills-format">Skill format</a></li>
           <li><a href="docs.html#configuration">Configuration</a></li>
           <li><a href="docs.html#contributing">Contributing</a></li>
         </ul>
@@ -179,11 +175,9 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Akasha. Engine: Apache-2.0 on GitHub; official binaries on this site. Website content may use separate licences.</span>
+      <span>Akasha engine · <a href="https://github.com/azerothl/Akasha/blob/main/LICENSE">Apache-2.0</a></span>
       <div class="footer-bottom-links">
-        <a href="https://github.com/azerothl/Akasha_app" target="_blank" rel="noopener">GitHub</a>
-        <a href="docs.html">Documentation</a>
-        <a href="releases.html">Changelog</a>
+        <a href="privacy.html">Privacy &amp; site information</a>
       </div>
     </div>
   </div>
