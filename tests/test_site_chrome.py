@@ -87,6 +87,7 @@ def smoke(browser, width):
         if name in ("index", "docs"):
             check_zoom(page, 2 if name == "index" else 4)
         if name == "docs":
+            expect(page).to_have_title("Documentation d’Akasha")
             expect(page.locator(".docs-nav-title").first).to_have_text("Premiers pas")
             page.locator('.docs-sidebar [data-target="installation"]').click()
             expect(page.locator("#installation")).to_be_visible()
@@ -100,6 +101,7 @@ def smoke(browser, width):
         switch(page, "en")
         assert parse_qs(urlsplit(page.url).query) == {"keep": ["1"], "lang": ["en"]}
         if name == "docs":
+            expect(page).to_have_title("Documentation — Akasha")
             assert urlsplit(page.url).fragment == "installation"
             expect(page.locator("#installation")).to_be_visible()
         if name == "index":

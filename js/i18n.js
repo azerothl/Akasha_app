@@ -4,6 +4,7 @@
   'use strict';
   const french = new Map(Object.entries({
     'Akasha — Your Privacy-First Personal Assistant': 'Akasha — Votre assistant personnel respectueux de votre vie privée',
+    'Documentation — Akasha': 'Documentation d’Akasha',
     'Skills Library — Akasha': 'Bibliothèque de compétences — Akasha',
     'Plugins — Akasha': 'Extensions — Akasha',
     'Compare — Akasha vs OpenClaw, Claude Code, Cursor, Hermes, Mercury Agent':
