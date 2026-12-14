@@ -364,16 +364,18 @@ function initDocs() {
   const articles = $$('.docs-article');
   if (!links.length) return;
 
-  window.addEventListener('hashchange', () => {
-    const id = window.location.hash.slice(1);
-    if (articles.some(article => article.id === id)) showArticle(id);
-  });
+  window.addEventListener('hashchange', () => showArticle(location.hash.slice(1)));
 
   function showArticle(id) {
-    articles.forEach(a => a.classList.toggle('active', a.id === id));
-    links.forEach(l => l.classList.toggle('active', l.dataset.target === id));
-    // push hash without scroll
-    history.replaceState(null, '', `#${id}`);
+    // A deep link may target a heading inside a currently hidden article.
+    const target = document.getElementById(id);
+    const article = target?.closest('.docs-article');
+    if (!article) return false;
+    articles.forEach(a => a.classList.toggle('active', a === article));
+    links.forEach(l => l.classList.toggle('active', l.dataset.target === article.id));
+    if (location.hash !== `#${id}`) history.replaceState(history.state, '', `#${id}`);
+    if (target !== article) target.scrollIntoView();
+    return true;
   }
 
   links.forEach(l => l.addEventListener('click', (e) => {
@@ -383,10 +385,7 @@ function initDocs() {
     showArticle(target);
   }));
 
-  // On load, check hash
-  const hash = location.hash.slice(1);
-  const firstId = links[0]?.dataset.target;
-  showArticle((hash && $$('#' + hash + '.docs-article').length > 0) ? hash : firstId);
+  if (!showArticle(location.hash.slice(1))) showArticle(links[0].dataset.target);
 }
 
 /* ── Releases ───────────────────────────────────────────────────── */
@@ -431,6 +430,9 @@ async function loadReleases() {
 }
 
 function renderReleases(releases, container, sidebar) {
+  // The download instructions are populated after the static links are localized.
+  const language = new URLSearchParams(location.search).get('lang');
+  const docs = ['fr', 'en'].includes(language) ? `docs.html?lang=${language}` : 'docs.html';
   const typeBadge = { major: 'badge-purple', minor: 'badge-cyan', patch: 'badge-green' };
   const changeClass = { new: 'change-new', fix: 'change-fix', break: 'change-break', imp: 'change-imp' };
   const changeLabel = { new: 'New', fix: 'Fix', break: 'Breaking', imp: 'Improved' };
@@ -444,7 +446,7 @@ function renderReleases(releases, container, sidebar) {
     const oneLinerWin = 'powershell -ExecutionPolicy Bypass -c "irm https://raw.githubusercontent.com/azerothl/Akasha_app/main/scripts/get-akasha.ps1 | iex"';
     const oneLinerUnix = 'curl -sSL https://raw.githubusercontent.com/azerothl/Akasha_app/main/scripts/get-akasha.sh | bash';
     const downloadBlock = isLatest
-      ? `<div class="release-downloads reveal"><p class="release-downloads-note"><strong>One-line install:</strong> paste in your terminal — Windows: <code style="font-size:.85em">${oneLinerWin.replace(/"/g, '&quot;')}</code> · Linux/macOS: <code style="font-size:.85em">${oneLinerUnix}</code> (CPU embedded model; see <a href="docs.html#installation-cuda">CUDA build</a> for NVIDIA GPU).</p><p class="release-downloads-note">Or download the archive for your OS below. Full zip: Windows users double-click <code>INSTALL.cmd</code> after extracting; Linux/macOS run <code>chmod +x scripts/setup.sh &amp;&amp; ./scripts/setup.sh</code>. Do not use the &quot;Source code (zip)&quot; links on GitHub.</p><div class="release-asset-list">${assetLinks}</div></div>`
+      ? `<div class="release-downloads reveal"><p class="release-downloads-note"><strong>One-line install:</strong> paste in your terminal — Windows: <code style="font-size:.85em">${oneLinerWin.replace(/"/g, '&quot;')}</code> · Linux/macOS: <code style="font-size:.85em">${oneLinerUnix}</code> (CPU embedded model; see <a href="${docs}#installation-cuda">CUDA build</a> for NVIDIA GPU).</p><p class="release-downloads-note">Or download the archive for your OS below. Full zip: Windows users double-click <code>INSTALL.cmd</code> after extracting; Linux/macOS run <code>chmod +x scripts/setup.sh &amp;&amp; ./scripts/setup.sh</code>. Do not use the &quot;Source code (zip)&quot; links on GitHub.</p><div class="release-asset-list">${assetLinks}</div></div>`
       : (r.download_url ? `<a href="${r.download_url}" class="btn btn-outline btn-sm mt-md" target="_blank" rel="noopener">View release on GitHub</a>` : '');
     return `
     <div class="release-item reveal" id="release-${r.version.replace(/\./g, '-')}">

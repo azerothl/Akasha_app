@@ -127,6 +127,14 @@ def blocked_storage(browser):
     switch(page, "fr")
     page.locator('.nav-links a[href^="index.html"]').click()
     expect(page.locator("html")).to_have_attribute("lang", "fr")
+    page.goto(BASE + "releases.html?lang=en#downloads")
+    page.get_by_role("link", name="CUDA build").first.click()
+    expect(page.locator("#installation-cuda")).to_be_visible()
+    expect(page.locator("html")).to_have_attribute("lang", "en")
+    expect(page.locator('.docs-sidebar [data-target="installation"]')).to_have_class(re.compile(r"\bactive\b"))
+    switch(page, "fr")
+    assert urlsplit(page.url).fragment == "installation-cuda"
+    expect(page.locator("#installation-cuda")).to_be_visible()
     page.close()
 
 
