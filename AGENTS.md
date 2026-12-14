@@ -24,8 +24,6 @@ There is no configured linter in the repo. To validate:
 - **JSON data files**: `node -e "['data/releases.json','data/skills.json','api/latest.json'].forEach(f => JSON.parse(require('fs').readFileSync(f,'utf8')))""`
 - **HTML**: `npx htmlhint index.html docs.html skills.html releases.html plugins.html compare.html 404.html`
 
-Note: `index.html` has a pre-existing unclosed `<div>` tag (line ~225) that htmlhint reports.
-
 ### Testing
 
 There are no automated test suites. Validation is manual — open the site in a browser and verify pages load, JSON data renders (skills, releases), navigation works, and the terminal animation plays on the homepage.
@@ -36,7 +34,7 @@ There are no automated test suites. Validation is manual — open the site in a 
 |------|----------------|
 | `index.html` | Homepage with terminal animation, features, stats, product screenshots (`assets/screenshots/`) |
 | `skills.html` | Skills library (loaded from `data/skills.json`) |
-| `plugins.html` | Plugin catalog (fetched from external jsDelivr CDN — needs internet) |
+| `plugins.html` | Plugin catalog (fetched from GitHub raw with a jsDelivr fallback — needs internet) |
 | `docs.html` | Documentation with tabbed sidebar navigation; interface screenshots under `assets/screenshots/` |
 | `releases.html` | Release timeline (loaded from `data/releases.json`) |
 | `compare.html` | Feature comparison table |
@@ -44,6 +42,6 @@ There are no automated test suites. Validation is manual — open the site in a 
 
 ### Gotchas
 
-- `plugins.html` fetches plugin data from an external CDN (`cdn.jsdelivr.net`). Without internet access it shows an error state — this is expected.
+- `plugins.html` fetches plugin data from GitHub raw, with a jsDelivr fallback. Without internet access it shows an error state — this is expected.
 - Google Fonts are loaded externally; the site degrades gracefully to system fonts when offline.
 - The `scripts/` directory contains installer scripts (`get-akasha.sh`, `get-akasha.ps1`) for the Akasha product itself, not for this website.

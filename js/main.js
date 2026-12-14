@@ -112,15 +112,20 @@ function initNavbar() {
   const hamburger = $('.hamburger');
   const mobileMenu = $('.mobile-menu');
   if (hamburger && mobileMenu) {
-    hamburger.addEventListener('click', () => {
-      mobileMenu.classList.toggle('open');
-      hamburger.classList.toggle('open');
+    function setMenu(open) {
+      mobileMenu.classList.toggle('open', open);
+      hamburger.classList.toggle('open', open);
+      hamburger.setAttribute('aria-expanded', String(open));
+    }
+    setMenu(false);
+    hamburger.addEventListener('click', () => setMenu(!mobileMenu.classList.contains('open')));
+    $$('.mobile-menu a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && mobileMenu.classList.contains('open')) {
+        setMenu(false);
+        hamburger.focus();
+      }
     });
-    // Close on link click
-    $$('.mobile-menu a').forEach(a => a.addEventListener('click', () => {
-      mobileMenu.classList.remove('open');
-      hamburger.classList.remove('open');
-    }));
   }
 
   // Active link highlight
@@ -145,7 +150,7 @@ async function initTerminal() {
   const body = $('.terminal-body');
   if (!body) return;
 
-  let ver = 'v0.10.0';
+  let ver = $('.version-pill')?.textContent.trim() || '';
   try {
     const res = await fetch('api/latest.json');
     if (res.ok) {
@@ -159,13 +164,13 @@ async function initTerminal() {
     { delay: 900,  html: `<span class="t-success">✓</span> <span class="t-out">Akasha ${ver}</span>` },
     { delay: 1300, html: '' },
     { delay: 1500, html: '<span class="t-prompt">❯</span> <span class="t-cmd">akasha init --defaults</span>' },
-    { delay: 2400, html: '<span class="t-out">Embedded model · vault · data directory ready</span>' },
+    { delay: 2400, html: '<span class="t-out">Ollama if available, otherwise the embedded model · vault ready</span>' },
     { delay: 2800, html: '' },
     { delay: 3000, html: '<span class="t-prompt">❯</span> <span class="t-cmd">akasha start</span>' },
     { delay: 3800, html: '<span class="t-success">✓</span> <span class="t-out">Daemon listening on 127.0.0.1:3876</span>' },
     { delay: 4200, html: '' },
     { delay: 4400, html: '<span class="t-prompt">❯</span> <span class="t-cmd">akasha tui</span>' },
-    { delay: 5200, html: '<span class="t-info">→</span> <span class="t-out">Chat · Scheduled · Router · Doc · Tasks · Calendar · Memory</span>' },
+    { delay: 5200, html: '<span class="t-info">→</span> <span class="t-out">Chat · Scheduled returns · Router · Doc · Tasks · Calendar · Memory</span>' },
     { delay: 5600, html: '' },
     { delay: 5800, html: '<span class="t-prompt">❯</span> <span class="t-cursor"></span>' },
   ];
@@ -213,17 +218,20 @@ let activeFilter = 'all';
 
 async function loadSkills() {
   const grid = $('#skills-grid');
-  if (!grid) return;
+  const count = $('#catalog-skill-count');
+  if (!grid && !count) return;
 
   try {
     const res = await fetch('data/skills.json');
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     allSkills = await res.json();
+    if (count) count.textContent = String(allSkills.length);
+    if (!grid) return;
     renderSkills(allSkills);
     initSkillFilters();
     initSkillSearch();
   } catch (e) {
-    grid.innerHTML = '<div class="no-results"><p>Could not load skills.</p></div>';
+    if (grid) grid.innerHTML = '<div class="no-results"><p>Could not load skills.</p></div>';
   }
 }
 
@@ -316,11 +324,29 @@ function filterSkills() {
 }
 
 function initSkillFilters() {
+  const toolbar = $('.filter-btns');
+  if (!toolbar) return;
+  const categories = [...new Set(allSkills.map(skill => skill.category).filter(Boolean))]
+    .sort((left, right) => categoryLabel(left).localeCompare(categoryLabel(right)));
+  for (const category of ['all', ...categories]) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'filter-btn';
+    button.dataset.filter = category;
+    button.textContent = category === 'all' ? 'All' : categoryLabel(category);
+    button.classList.toggle('active', category === activeFilter);
+    button.setAttribute('aria-pressed', String(category === activeFilter));
+    toolbar.append(button);
+  }
+
   $$('.filter-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      $$('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
       activeFilter = btn.dataset.filter;
+      $$('.filter-btn').forEach(button => {
+        const selected = button === btn;
+        button.classList.toggle('active', selected);
+        button.setAttribute('aria-pressed', String(selected));
+      });
       filterSkills();
     });
   });
@@ -337,6 +363,11 @@ function initDocs() {
   const links = $$('.docs-nav-link');
   const articles = $$('.docs-article');
   if (!links.length) return;
+
+  window.addEventListener('hashchange', () => {
+    const id = window.location.hash.slice(1);
+    if (articles.some(article => article.id === id)) showArticle(id);
+  });
 
   function showArticle(id) {
     articles.forEach(a => a.classList.toggle('active', a.id === id));
@@ -413,7 +444,7 @@ function renderReleases(releases, container, sidebar) {
     const oneLinerWin = 'powershell -ExecutionPolicy Bypass -c "irm https://raw.githubusercontent.com/azerothl/Akasha_app/main/scripts/get-akasha.ps1 | iex"';
     const oneLinerUnix = 'curl -sSL https://raw.githubusercontent.com/azerothl/Akasha_app/main/scripts/get-akasha.sh | bash';
     const downloadBlock = isLatest
-      ? `<div class="release-downloads reveal" id="downloads"><p class="release-downloads-note"><strong>One-line install:</strong> paste in your terminal — Windows: <code style="font-size:.85em">${oneLinerWin.replace(/"/g, '&quot;')}</code> · Linux/macOS: <code style="font-size:.85em">${oneLinerUnix}</code> (CPU embedded model; see <a href="docs.html#installation-cuda">CUDA build</a> for NVIDIA GPU).</p><p class="release-downloads-note">Or download the archive for your OS below. Full zip: Windows users double-click <code>INSTALL.cmd</code> after extracting; Linux/macOS run <code>chmod +x scripts/setup.sh &amp;&amp; ./scripts/setup.sh</code>. Do not use the &quot;Source code (zip)&quot; links on GitHub.</p><div class="release-asset-list">${assetLinks}</div></div>`
+      ? `<div class="release-downloads reveal"><p class="release-downloads-note"><strong>One-line install:</strong> paste in your terminal — Windows: <code style="font-size:.85em">${oneLinerWin.replace(/"/g, '&quot;')}</code> · Linux/macOS: <code style="font-size:.85em">${oneLinerUnix}</code> (CPU embedded model; see <a href="docs.html#installation-cuda">CUDA build</a> for NVIDIA GPU).</p><p class="release-downloads-note">Or download the archive for your OS below. Full zip: Windows users double-click <code>INSTALL.cmd</code> after extracting; Linux/macOS run <code>chmod +x scripts/setup.sh &amp;&amp; ./scripts/setup.sh</code>. Do not use the &quot;Source code (zip)&quot; links on GitHub.</p><div class="release-asset-list">${assetLinks}</div></div>`
       : (r.download_url ? `<a href="${r.download_url}" class="btn btn-outline btn-sm mt-md" target="_blank" rel="noopener">View release on GitHub</a>` : '');
     return `
     <div class="release-item reveal" id="release-${r.version.replace(/\./g, '-')}">
@@ -477,6 +508,36 @@ function iconFor(name) {
     'code': '💻',
     'calendar': '📅',
     'trending-up': '📈',
+    'network': '🕸️',
+    'layers': '🗂️',
+    'bar-chart': '📊',
+    'minimize-2': '↘️',
+    'container': '📦',
+    'calendar-check': '🗓️',
+    'bug': '🐞',
+    'package': '📦',
+    'git-branch': '🌿',
+    'book-marked': '📑',
+    'briefcase': '💼',
+    'component': '🧩',
+    'home': '🏠',
+    'layout': '🖼️',
+    'file-code': '📃',
+    'alert-circle': '⚠️',
+    'brain': '🧠',
+    'list-checks': '✅',
+    'book-open': '📖',
+    'github': '🐙',
+    'shield': '🛡️',
+    'message-circle': '💬',
+    'pen-tool': '✍️',
+    'library': '📚',
+    'sheet': '📋',
+    'database': '🗄️',
+    'table': '▦',
+    'palette': '🎨',
+    'search': '🔎',
+    'clipboard-list': '📝',
   };
   return icons[name] || '🔧';
 }
@@ -485,7 +546,8 @@ function categoryLabel(cat) {
   const labels = {
     information: 'Info', productivity: 'Productivity', utility: 'Utility',
     language: 'Language', media: 'Media', system: 'System',
-    development: 'Dev', finance: 'Finance',
+    development: 'Development', finance: 'Finance', design: 'Design',
+    research: 'Research', security: 'Security', home: 'Home',
   };
   return labels[cat] || cat;
 }
@@ -497,8 +559,7 @@ function starRating(rating) {
 
 function formatDate(dateStr) {
   const d = new Date(dateStr);
-  const loc = (window.AkashaI18n && AkashaI18n.lang === 'fr') ? 'fr-FR' : 'en-US';
-  return d.toLocaleDateString(loc, { year: 'numeric', month: 'long', day: 'numeric' });
+  return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 }
 
 /** Escape HTML for fallback when markdown libs are unavailable */
@@ -551,111 +612,6 @@ function markdownToSafeHtml(md) {
   return '<p>' + escapeHtmlText(raw).replace(/\n/g, '<br>') + '</p>';
 }
 
-/* ── Copy AKAS token address ────────────────────────────────────── */
-function initCopyToken() {
-  document.addEventListener('click', (e) => {
-    const btn = e.target.closest('.btn-copy-token');
-    if (!btn) return;
-    const address = btn.getAttribute('data-address') || '';
-    if (!address) return;
-    const labelCopy = () => (window.AkashaI18n ? AkashaI18n.t('footer.copy') : 'Copy');
-    const labelCopied = () => (window.AkashaI18n ? AkashaI18n.t('footer.copied') : 'Copied!');
-    const toastOk = () => (window.AkashaI18n ? AkashaI18n.t('toast.copied') : 'Token address copied to clipboard');
-    const toastFail = () => (window.AkashaI18n ? AkashaI18n.t('toast.copy_fail') : 'Copy failed');
-    navigator.clipboard.writeText(address).then(() => {
-      btn.classList.add('copied');
-      btn.textContent = labelCopied();
-      toast(toastOk(), 'success', 2000);
-      setTimeout(() => {
-        btn.classList.remove('copied');
-        btn.textContent = labelCopy();
-      }, 2000);
-    }).catch(() => toast(toastFail(), 'error', 3000));
-  });
-}
-
-/* ── Screenshot lightbox ────────────────────────────────────────── */
-const AkashaLightbox = (() => {
-  let overlay = null;
-  let dialog = null;
-  let imgEl = null;
-  let closeBtn = null;
-  let lastFocus = null;
-
-  function ensure() {
-    if (overlay) return;
-    overlay = el('div', 'lightbox-overlay');
-    overlay.setAttribute('hidden', '');
-    overlay.innerHTML = `
-      <div class="lightbox-dialog" role="dialog" aria-modal="true" tabindex="-1">
-        <button type="button" class="lightbox-close" aria-label="Close">×</button>
-        <img alt="" />
-      </div>`;
-    dialog = overlay.querySelector('.lightbox-dialog');
-    imgEl = overlay.querySelector('img');
-    closeBtn = overlay.querySelector('.lightbox-close');
-    document.body.appendChild(overlay);
-
-    overlay.addEventListener('click', (e) => {
-      if (e.target === overlay) close();
-    });
-    closeBtn.addEventListener('click', close);
-    document.addEventListener('keydown', (e) => {
-      if (!overlay.classList.contains('open')) return;
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        close();
-      }
-    });
-  }
-
-  function open(src, alt) {
-    ensure();
-    lastFocus = document.activeElement;
-    const closeLabel = window.AkashaI18n ? AkashaI18n.t('lightbox.close') : 'Close';
-    const dialogLabel = window.AkashaI18n ? AkashaI18n.t('lightbox.label') : 'Enlarged screenshot';
-    closeBtn.setAttribute('aria-label', closeLabel);
-    dialog.setAttribute('aria-label', dialogLabel);
-    imgEl.src = src;
-    imgEl.alt = alt || '';
-    overlay.removeAttribute('hidden');
-    requestAnimationFrame(() => overlay.classList.add('open'));
-    document.body.classList.add('lightbox-open');
-    closeBtn.focus();
-  }
-
-  function close() {
-    if (!overlay) return;
-    overlay.classList.remove('open');
-    document.body.classList.remove('lightbox-open');
-    const finish = () => {
-      overlay.setAttribute('hidden', '');
-      imgEl.removeAttribute('src');
-      imgEl.alt = '';
-      if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
-      lastFocus = null;
-    };
-    setTimeout(finish, 200);
-  }
-
-  function init() {
-    document.addEventListener('click', (e) => {
-      const trigger = e.target.closest('.screenshot-trigger');
-      if (!trigger) return;
-      e.preventDefault();
-      const src = trigger.getAttribute('data-lightbox-src')
-        || trigger.querySelector('img')?.getAttribute('src');
-      if (!src) return;
-      const alt = trigger.getAttribute('data-lightbox-alt')
-        || trigger.querySelector('img')?.getAttribute('alt')
-        || '';
-      open(src, alt);
-    });
-  }
-
-  return { init, open, close };
-})();
-
 /* ── Init ───────────────────────────────────────────────────────── */
 document.addEventListener('DOMContentLoaded', () => {
   AkashaNotifications.init();
@@ -667,6 +623,4 @@ document.addEventListener('DOMContentLoaded', () => {
   initDocs();
   loadReleases();
   checkVersion();
-  initCopyToken();
-  AkashaLightbox.init();
 });

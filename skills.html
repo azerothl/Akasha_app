@@ -3,13 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title data-i18n-title="meta.title.skills">Skills Library — Akasha</title>
+  <title>Skills Library — Akasha</title>
   <meta name="description" content="Browse and install skills for Akasha — your privacy-first personal assistant." />
   <meta name="theme-color" content="#8b5cf6" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="canonical" href="https://azerothl.github.io/Akasha_app/skills.html" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Skills Library — Akasha" />
+  <meta property="og:description" content="Browse and install skills for Akasha — your privacy-first personal assistant." />
+  <meta property="og:url" content="https://azerothl.github.io/Akasha_app/skills.html" />
+  <meta property="og:image" content="https://azerothl.github.io/Akasha_app/assets/screenshots/v011-chat.jpg" />
+  <script defer src="js/i18n.js"></script>
 </head>
 <body>
 
@@ -21,46 +29,43 @@
       Akasha
     </a>
     <div class="nav-links">
-      <a href="index.html" data-i18n="nav.home">Home</a>
-      <a href="skills.html" data-i18n="nav.skills" class="active">Skills</a>
-      <a href="plugins.html" data-i18n="nav.plugins">Plugins</a>
-      <a href="docs.html" data-i18n="nav.docs">Docs</a>
-      <a href="compare.html" data-i18n="nav.compare">Compare</a>
-      <a href="releases.html" data-i18n="nav.releases">Releases</a>
+      <a href="index.html">Home</a>
+      <a href="skills.html" class="active">Skills</a>
+      <a href="plugins.html">Plugins</a>
+      <a href="docs.html">Docs</a>
+      <a href="compare.html">Compare</a>
+      <a href="releases.html">Releases</a>
     </div>
     <div class="nav-actions">
-      <div class="lang-switcher" role="group" data-i18n-aria="nav.lang" aria-label="Language">
-        <button type="button" class="lang-btn" data-set-lang="fr" aria-pressed="false">FR</button>
-        <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
-      </div>
-
-      <span class="version-pill" data-i18n-aria="nav.version" aria-label="Current version">v0.10.0</span>
-      <a href="releases.html#downloads" class="btn btn-primary btn-sm"><span data-i18n="nav.download">⬇ Download</span></a>
+      <span class="version-pill" aria-label="Current version">v0.12.1</span>
+      <a href="releases.html#downloads" class="btn btn-primary btn-sm">
+        ⬇ Download
+      </a>
     </div>
-    <button class="hamburger" data-i18n-aria="nav.menu" aria-label="Toggle menu" aria-expanded="false">
+    <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
   </div>
 </nav>
 <div class="mobile-menu">
-  <a href="index.html" data-i18n="nav.mobile.home">🏠 Home</a>
-  <a href="skills.html" data-i18n="nav.mobile.skills" class="active">🧩 Skills</a>
-  <a href="plugins.html" data-i18n="nav.mobile.plugins">🔌 Plugins</a>
-  <a href="docs.html" data-i18n="nav.mobile.docs">📖 Docs</a>
-  <a href="compare.html" data-i18n="nav.mobile.compare">⚖ Compare</a>
-  <a href="releases.html" data-i18n="nav.mobile.releases">📋 Releases</a>
-  <a href="releases.html#downloads" class="btn btn-primary" data-i18n="nav.mobile.download">⬇ Download</a>
+  <a href="index.html">🏠 Home</a>
+  <a href="skills.html" class="active">🧩 Skills</a>
+  <a href="plugins.html">🔌 Plugins</a>
+  <a href="docs.html">📖 Docs</a>
+  <a href="compare.html">⚖ Compare</a>
+  <a href="releases.html">📋 Releases</a>
+  <a href="releases.html#downloads" class="btn btn-primary">⬇ Download</a>
 </div>
 
 <!-- ── Page header ── -->
-<div style="padding-top: var(--nav-height); background: var(--bg-secondary); border-bottom: 1px solid var(--border);">
+<div data-site-header style="padding-top: var(--nav-height); background: var(--bg-secondary); border-bottom: 1px solid var(--border);">
   <div class="container" style="padding-top: 64px; padding-bottom: 64px; text-align: center;">
-    <span class="section-eyebrow animate-fade-up" data-i18n="skills.eyebrow">🧩 Skills Library</span>
-    <h1 class="animate-fade-up delay-1" style="margin-top: 14px; margin-bottom: 14px;" data-i18n-html="skills.title">
+    <span class="section-eyebrow animate-fade-up">🧩 Skills Library</span>
+    <h1 class="animate-fade-up delay-1" style="margin-top: 14px; margin-bottom: 14px;">
       Extend Akasha with <span class="gradient-text">Skills</span>
     </h1>
-    <p style="max-width: 520px; margin: 0 auto; font-size: 1rem;" class="animate-fade-up delay-2" data-i18n="skills.subtitle">
-      Browse available and upcoming skills. Ask the agent in chat to install from a URL or add files manually and reload.
+    <p style="max-width: 520px; margin: 0 auto; font-size: 1rem;" class="animate-fade-up delay-2">
+      Browse the available skills. Ask the agent in chat to install from a URL or add files manually and reload.
     </p>
     <p style="margin-top: 20px; font-size: 0.9rem; color: var(--text-muted);" class="animate-fade-up delay-3">
       Install skills via the chat (ask the agent to install from a URL) or copy files into your data folder and run <code>/skills reload</code>. To remove a skill, use <code>/skills uninstall &lt;name&gt;</code> in the chat.
@@ -75,19 +80,9 @@
     <div class="skills-toolbar">
       <div class="search-box">
         <span class="search-icon" aria-hidden="true">🔍</span>
-        <input type="search" id="skill-search" data-i18n-placeholder="skills.search_ph" placeholder="Search skills…" autocomplete="off" />
+        <input type="search" id="skill-search" placeholder="Search skills…" autocomplete="off" />
       </div>
-      <div class="filter-btns" role="group" aria-label="Filter by category">
-        <button class="filter-btn active" data-filter="all" data-i18n="skills.filter_all">All</button>
-        <button class="filter-btn" data-filter="productivity">Productivity</button>
-        <button class="filter-btn" data-filter="information">Information</button>
-        <button class="filter-btn" data-filter="utility">Utility</button>
-        <button class="filter-btn" data-filter="system">System</button>
-        <button class="filter-btn" data-filter="development">Dev</button>
-        <button class="filter-btn" data-filter="media">Media</button>
-        <button class="filter-btn" data-filter="finance">Finance</button>
-        <button class="filter-btn" data-filter="language">Language</button>
-      </div>
+      <div class="filter-btns" role="group" aria-label="Filter by category"></div>
     </div>
 
     <!-- Grid loaded by JS -->
@@ -149,7 +144,7 @@
           <div class="nav-logo-icon" aria-hidden="true">✦</div>
           Akasha
         </div>
-        <p>A privacy-first personal assistant. Official prebuilt binaries; engine source on GitHub (Apache-2.0).</p>
+        <p>A local-first personal assistant.</p>
       </div>
       <div class="footer-col">
         <h4>Product</h4>
@@ -166,8 +161,7 @@
         <h4>Docs</h4>
         <ul>
           <li><a href="docs.html#getting-started">Getting Started</a></li>
-          <li><a href="plugins.html">Plugins catalog</a></li>
-          <li><a href="docs.html#skills-api">Skills API</a></li>
+          <li><a href="docs.html#skills-format">Skill format</a></li>
           <li><a href="docs.html#configuration">Configuration</a></li>
           <li><a href="docs.html#contributing">Contributing</a></li>
         </ul>
@@ -180,25 +174,16 @@
           <li><a href="https://github.com/azerothl/Akasha_app/discussions" target="_blank" rel="noopener">Discussions</a></li>
         </ul>
       </div>
-      <div class="footer-col">
-        <h4>Support development</h4>
-        <p class="footer-contribute">Contributions welcome via the <strong>AKAS</strong> token:</p>
-        <code class="footer-token" id="akas-address" title="Copy address">0x8183afe4d4028e191cc151acf83138fa8eecaba3</code>
-        <button type="button" class="btn-copy-token" aria-label="Copy token address" data-address="0x8183afe4d4028e191cc151acf83138fa8eecaba3">Copy</button>
-      </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Akasha. Engine: Apache-2.0 on GitHub; official binaries on this site. Website content may use separate licences.</span>
+      <span>Akasha engine · <a href="https://github.com/azerothl/Akasha/blob/main/LICENSE">Apache-2.0</a></span>
       <div class="footer-bottom-links">
-        <a href="https://github.com/azerothl/Akasha_app" target="_blank" rel="noopener">GitHub</a>
-        <a href="docs.html">Documentation</a>
-        <a href="releases.html">Changelog</a>
+        <a href="privacy.html">Privacy &amp; site information</a>
       </div>
     </div>
   </div>
 </footer>
 
-<script src="js/i18n.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

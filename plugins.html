@@ -3,13 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title data-i18n-title="meta.title.plugins">Plugins — Akasha</title>
+  <title>Plugins — Akasha</title>
   <meta name="description" content="Browse tool plugins for Akasha — maps, graphs, simulation, and more. Catalog syncs with the Akasha_plugins repository." />
   <meta name="theme-color" content="#8b5cf6" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="canonical" href="https://azerothl.github.io/Akasha_app/plugins.html" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Plugins — Akasha" />
+  <meta property="og:description" content="Browse tool plugins for Akasha — maps, graphs, simulation, and more. Catalog syncs with the Akasha_plugins repository." />
+  <meta property="og:url" content="https://azerothl.github.io/Akasha_app/plugins.html" />
+  <meta property="og:image" content="https://azerothl.github.io/Akasha_app/assets/screenshots/v011-chat.jpg" />
+  <script defer src="js/i18n.js"></script>
 </head>
 <body>
 
@@ -21,46 +29,45 @@
       Akasha
     </a>
     <div class="nav-links">
-      <a href="index.html" data-i18n="nav.home">Home</a>
-      <a href="skills.html" data-i18n="nav.skills">Skills</a>
-      <a href="plugins.html" data-i18n="nav.plugins" class="active">Plugins</a>
-      <a href="docs.html" data-i18n="nav.docs">Docs</a>
-      <a href="compare.html" data-i18n="nav.compare">Compare</a>
-      <a href="releases.html" data-i18n="nav.releases">Releases</a>
+      <a href="index.html">Home</a>
+      <a href="skills.html">Skills</a>
+      <a href="plugins.html" class="active">Plugins</a>
+      <a href="docs.html">Docs</a>
+      <a href="compare.html">Compare</a>
+      <a href="releases.html">Releases</a>
     </div>
     <div class="nav-actions">
-      <div class="lang-switcher" role="group" data-i18n-aria="nav.lang" aria-label="Language">
-        <button type="button" class="lang-btn" data-set-lang="fr" aria-pressed="false">FR</button>
-        <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
-      </div>
-
-      <span class="version-pill" data-i18n-aria="nav.version" aria-label="Current version">v0.10.0</span>
-      <a href="releases.html#downloads" class="btn btn-primary btn-sm"><span data-i18n="nav.download">⬇ Download</span></a>
+      <span class="version-pill" aria-label="Current version">v0.12.1</span>
+      <a href="releases.html#downloads" class="btn btn-primary btn-sm">
+        ⬇ Download
+      </a>
     </div>
-    <button class="hamburger" data-i18n-aria="nav.menu" aria-label="Toggle menu" aria-expanded="false">
+    <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
   </div>
 </nav>
 <div class="mobile-menu">
-  <a href="index.html" data-i18n="nav.mobile.home">🏠 Home</a>
-  <a href="skills.html" data-i18n="nav.mobile.skills">🧩 Skills</a>
-  <a href="plugins.html" data-i18n="nav.mobile.plugins" class="active">🔌 Plugins</a>
-  <a href="docs.html" data-i18n="nav.mobile.docs">📖 Docs</a>
-  <a href="compare.html" data-i18n="nav.mobile.compare">⚖ Compare</a>
-  <a href="releases.html" data-i18n="nav.mobile.releases">📋 Releases</a>
-  <a href="releases.html#downloads" class="btn btn-primary" data-i18n="nav.mobile.download">⬇ Download</a>
+  <a href="index.html">🏠 Home</a>
+  <a href="skills.html">🧩 Skills</a>
+  <a href="plugins.html" class="active">🔌 Plugins</a>
+  <a href="docs.html">📖 Docs</a>
+  <a href="compare.html">⚖ Compare</a>
+  <a href="releases.html">📋 Releases</a>
+  <a href="releases.html#downloads" class="btn btn-primary">⬇ Download</a>
 </div>
 
 <!-- ── Page header ── -->
-<div style="padding-top: var(--nav-height); background: var(--bg-secondary); border-bottom: 1px solid var(--border);">
+<div data-site-header style="padding-top: var(--nav-height); background: var(--bg-secondary); border-bottom: 1px solid var(--border);">
   <div class="container" style="padding-top: 48px; padding-bottom: 48px;">
-    <span class="section-eyebrow animate-fade-up" data-i18n="plugins.eyebrow">🔌 Tool plugins</span>
-    <h1 class="animate-fade-up delay-1" style="margin-top: 14px; margin-bottom: 10px;" data-i18n-html="plugins.title">
+    <span class="section-eyebrow animate-fade-up">🔌 Tool plugins</span>
+    <h1 class="animate-fade-up delay-1" style="margin-top: 14px; margin-bottom: 10px;">
       Akasha <span class="gradient-text">Plugins</span>
     </h1>
-    <p class="animate-fade-up delay-2" style="max-width: 720px;" data-i18n="plugins.subtitle">
-      High-level WASM tool plugins (maps, charts, simulation, …). The list loads from the Akasha_plugins repository on every visit.
+    <p class="animate-fade-up delay-2" style="max-width: 720px;">
+      High-level WASM tool plugins (maps, charts, simulation, …). The list below loads from the
+      <a href="https://github.com/azerothl/Akasha_plugins" target="_blank" rel="noopener">Akasha_plugins</a>
+      repo on every visit — new or updated entries appear automatically after CI rebuilds <code>plugins.json</code> on <code>main</code>.
     </p>
   </div>
 </div>
@@ -85,7 +92,7 @@
     <div class="callout callout-tip reveal" style="margin-top: 16px;">
       <span class="callout-icon">🛡️</span>
       <div class="callout-body">
-        <strong>Operator workflows:</strong> plugin-powered actions can be governed by persistent decisions now, and by a review queue lifecycle in the next governance phase (pending/approved/denied/expired) with task-level operator summaries.
+        <strong>Operator workflows:</strong> Use persistent decisions and the <a href="docs.html#safety-queue">safety review queue</a> to review plugin-powered actions. Task reports summarize outcomes.
       </div>
     </div>
   </div>
@@ -100,7 +107,7 @@
           <div class="nav-logo-icon" aria-hidden="true">✦</div>
           Akasha
         </div>
-        <p>A privacy-first personal assistant. Official prebuilt binaries; engine source on GitHub (Apache-2.0).</p>
+        <p>A local-first personal assistant.</p>
       </div>
       <div class="footer-col">
         <h4>Product</h4>
@@ -117,7 +124,7 @@
         <h4>Docs</h4>
         <ul>
           <li><a href="docs.html#getting-started">Getting Started</a></li>
-          <li><a href="docs.html#api-integration">API &amp; plugins</a></li>
+          <li><a href="docs.html#skills-format">Skill format</a></li>
           <li><a href="docs.html#configuration">Configuration</a></li>
           <li><a href="docs.html#contributing">Contributing</a></li>
         </ul>
@@ -130,25 +137,16 @@
           <li><a href="https://github.com/azerothl/Akasha_app/discussions" target="_blank" rel="noopener">Discussions</a></li>
         </ul>
       </div>
-      <div class="footer-col">
-        <h4>Support development</h4>
-        <p class="footer-contribute">Contributions welcome via the <strong>AKAS</strong> token:</p>
-        <code class="footer-token" id="akas-address" title="Copy address">0x8183afe4d4028e191cc151acf83138fa8eecaba3</code>
-        <button type="button" class="btn-copy-token" aria-label="Copy token address" data-address="0x8183afe4d4028e191cc151acf83138fa8eecaba3">Copy</button>
-      </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Akasha. Engine: Apache-2.0 on GitHub; official binaries on this site. Website content may use separate licences.</span>
+      <span>Akasha engine · <a href="https://github.com/azerothl/Akasha/blob/main/LICENSE">Apache-2.0</a></span>
       <div class="footer-bottom-links">
-        <a href="https://github.com/azerothl/Akasha_app" target="_blank" rel="noopener">GitHub</a>
-        <a href="docs.html">Documentation</a>
-        <a href="releases.html">Changelog</a>
+        <a href="privacy.html">Privacy &amp; site information</a>
       </div>
     </div>
   </div>
 </footer>
 
-<script src="js/i18n.js"></script>
 <script src="js/main.js"></script>
 <script src="js/plugins-page.js"></script>
 </body>
