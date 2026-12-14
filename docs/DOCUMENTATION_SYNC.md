@@ -5,7 +5,7 @@ Le fichier [docs.html](../docs.html) est une **page HTML statique** (anglais) su
 ## Politique de contenu
 
 - **Akasha (dépôt moteur)** : guides utilisateur en **français** par défaut pour l’in-app Doc et la plupart des specs ; audit technique dans `spec/51_doc_vs_code_audit.md`.
-- **Akasha_app (ce dépôt)** : pages marketing et **docs.html** en **anglais** pour le site public. Les faits techniques (CLI, ports, onglets TUI) doivent rester alignés sur le code et sur `user_guide_final.md`, pas l’inverse.
+- **Akasha_app (ce dépôt)** : pages marketing et **docs.html** en **anglais** pour le site public. L’interface de navigation, les en-têtes et les légendes peuvent passer en français via `js/i18n.js` ; si leur texte anglais change, mettre à jour les libellés correspondants. Conserver les articles techniques en HTML statique, sans dépendance JavaScript pour assembler leur contenu. Les faits techniques (CLI, ports, onglets TUI) doivent rester alignés sur le code et sur `user_guide_final.md`, pas l’inverse.
 
 ## Checklist lors d’une release produit (ou mise à jour majeure de docs.html)
 
