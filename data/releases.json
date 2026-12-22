@@ -1,5 +1,15 @@
 [
   {
+    "version": "v0.13.2",
+    "date": "2026-12-22",
+    "type": "patch",
+    "title": "v0.13.2",
+    "description": "**Full Changelog**: https://github.com/azerothl/Akasha/compare/v0.13.1...v0.13.2",
+    "changes": [],
+    "download_url": "https://github.com/azerothl/Akasha_app/releases/tag/v0.13.2",
+    "assets": []
+  },
+  {
     "version": "v0.13.0",
     "date": "2026-12-17",
     "type": "minor",
