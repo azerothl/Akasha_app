@@ -1,5 +1,15 @@
 [
   {
+    "version": "v0.13.3",
+    "date": "2026-12-31",
+    "type": "patch",
+    "title": "v0.13.3",
+    "description": "## What's Changed\n### Other\n* Corriger la perte de contexte et les consignes du chat multi-tour by @azerothl in https://github.com/azerothl/Akasha/pull/366\n* Mettre à jour Akasha Desktop et le moteur avec reprise et retour arrière (#369) by @azerothl in https://github.com/azerothl/Akasha/pull/374\n\n\n**Full Changelog**: https://github.com/azerothl/Akasha/compare/v0.13.2...v0.13.3",
+    "changes": [],
+    "download_url": "https://github.com/azerothl/Akasha_app/releases/tag/v0.13.3",
+    "assets": []
+  },
+  {
     "version": "v0.13.2",
     "date": "2026-12-22",
     "type": "patch",
