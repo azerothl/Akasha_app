@@ -1,8 +1,8 @@
 {
-  "version": "v0.13.3",
-  "release_date": "2026-12-31",
+  "version": "v0.13.4",
+  "release_date": "2027-01-01",
   "release_notes_url": "https://azerothl.github.io/Akasha_app/releases.html",
-  "download_url": "https://github.com/azerothl/Akasha_app/releases/tag/v0.13.3",
-  "changelog": "## What's Changed\n### Other\n* Corriger la perte de contexte et les consignes du chat multi-tour by @azerothl in https://github.com/azerothl/Akasha/pull/366\n* Mettre à jour Akasha Desktop et le moteur avec reprise et retour arrière (#369) by @azerothl in https://github.com/azerothl/Akasha/pull/374\n\n\n**Full Changelog**: https://github.com/azerothl/Akasha/compare/v0.13.2...v0.13.3",
+  "download_url": "https://github.com/azerothl/Akasha_app/releases/tag/v0.13.4",
+  "changelog": "## What's Changed\n### Other\n* Améliorer le suivi des conversations, la vérification des documents et les rappels du chat by @azerothl in https://github.com/azerothl/Akasha/pull/375\n* Keep chat attachments available as scoped source data by @azerothl in https://github.com/azerothl/Akasha/pull/373\n* Embarquer les profils de calibration au premier démarrage by @azerothl in https://github.com/azerothl/Akasha/pull/371\n* Télécharger et vérifier les archives Akasha Desktop sous Linux et macOS by @azerothl in https://github.com/azerothl/Akasha/pull/372\n* Studio : reprendre les preuves de vérification et les garde-fous du budget by @azerothl in https://github.com/azerothl/Akasha/pull/370\n\n\n**Full Changelog**: https://github.com/azerothl/Akasha/compare/v0.13.3...v0.13.4",
   "min_supported_version": "0.5.0"
 }
