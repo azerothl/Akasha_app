@@ -3,7 +3,7 @@
 (() => {
   'use strict';
   const french = new Map(Object.entries({
-    'Akasha — Your Privacy-First Personal Assistant': 'Akasha — Votre assistant personnel respectueux de votre vie privée',
+    'Akasha | Your local AI assistant': 'Akasha | Votre assistant IA local',
     'Documentation — Akasha': 'Documentation d’Akasha',
     'Skills Library — Akasha': 'Bibliothèque de compétences — Akasha',
     'Plugins — Akasha': 'Extensions — Akasha',
@@ -28,60 +28,52 @@
     "The page you're looking for doesn't exist or has been moved.": 'Cette page n’existe pas ou a été déplacée.',
     '← Back to Home': '← Retour à l’accueil',
 
-    'Local-first · Daemon 24/7': 'Traitement local · Service 24 h/24',
-    Meet: 'Découvrez', 'Your AI': 'Votre assistant', 'Assistant Stack': 'IA personnel',
-    A: 'Un assistant', 'daemon-backed': 'avec un service en arrière-plan',
-    'assistant with TUI, desktop app, and optional chat channels.':
-      'accessible depuis le terminal, l’application de bureau ou vos messageries.',
-    'Embedded model': 'Le modèle intégré', 'works out of the box — add': 'est prêt à l’emploi. Ajoutez',
-    or: 'ou des', 'cloud APIs': 'API cloud',
-    'when you want heavier models. Local models run on your machine. Cloud models and web tools are optional.':
-      'pour les modèles plus volumineux. Les modèles locaux tournent sur votre machine. Les services cloud et les outils web sont facultatifs.',
-    'controls file and command access.': 'régit l’accès aux fichiers et aux commandes.',
-    '⬇ Download Free': '⬇ Télécharger gratuitement', '📖 Read Docs': '📖 Lire la documentation',
-    'Installable skills': 'Compétences disponibles', 'Local-first': 'Local',
-    'Optional cloud models': 'Modèles cloud facultatifs', 'Daemon & auto-restart': 'Service et redémarrage automatique',
-    '✦ Core Features': '✦ Fonctions principales', 'Everything you need,': 'Tout ce qu’il faut,',
-    "nothing you don't": 'rien de superflu',
-    'Run Akasha locally with an embedded model, connect an ESP32 over your LAN, or open':
-      'Utilisez le modèle intégré en local, connectez un ESP32 sur votre réseau ou ouvrez',
-    'for project workflows.': 'pour travailler sur vos projets.',
-    "What's new": 'Nouveautés', 'Release notes': 'Notes de version',
+    'Your local AI assistant': 'Votre assistant IA local',
+    'Ask about a PDF or set a reminder from the desktop app or terminal. Run a local model without a cloud account. If you choose a cloud model, Akasha sends the request to that provider.':
+      'Posez une question sur un PDF ou programmez un rappel depuis l’application ou le terminal. Un modèle local fonctionne sans compte en ligne. Si vous choisissez un modèle distant, Akasha envoie la requête à son fournisseur.',
+    'Installable skills': 'Compétences disponibles', 'Local inference': 'Inférence locale',
+    'Default daemon port': 'Port par défaut',
+    '✦ Core Features': '✦ Fonctions principales', 'What you can do with': 'Ce que vous pouvez faire avec',
+    'Changes in v0.13.4': 'Nouveautés de la v0.13.4', 'Release notes': 'Notes de version',
     Desktop: 'Interface', UI: 'de bureau',
     'Chat and Active work in Akasha v0.11.0, using example data.':
       'Discussion et travail en cours dans Akasha v0.11.0, avec des données d’exemple.',
     '⚙ How it works': '⚙ Fonctionnement', 'Get started in': 'Démarrer en', '3 steps': '3 étapes',
-    'Install Akasha and run the first-use wizard. A local model download may be required.':
-      'Installez Akasha et lancez l’assistant de configuration. Le téléchargement d’un modèle local peut être nécessaire.',
-    '🧩 Skills Library': '🧩 Bibliothèque de compétences', 'Extend with': 'Ajoutez des',
-    'powerful skills': 'compétences',
-    'Choose from a growing library. Install via the chat (ask the agent to install from a URL) or copy files into your data folder and run':
-      'Demandez à l’agent d’installer une compétence depuis son URL ou copiez les fichiers dans votre dossier de données et lancez',
-    'Ready to try': 'Envie d’essayer', 'Download for free, no account required. Your data stays yours.':
-      'Téléchargez gratuitement, sans compte. Vos données vous appartiennent.',
+    'Choose the full package for your system. You may need an internet connection to download model files on first use.':
+      'Choisissez l’archive complète pour votre système. Au premier lancement, une connexion Internet peut être nécessaire pour télécharger le modèle.',
+    '🧩 Skills Library': '🧩 Bibliothèque de compétences', 'Install a': 'Installer une', skill: 'compétence',
+    'Open a skill in the library, review its instructions and paste the install command into chat.':
+      'Ouvrez une compétence dans la bibliothèque, lisez ses instructions puis collez la commande d’installation dans la discussion.',
+    'The full archive includes the background service and the desktop app.':
+      'L’archive complète contient le service en arrière-plan et l’application de bureau.',
+    'Stay up to date': 'Mises à jour', Run: 'Exécutez',
+    'to check now. With automatic checks enabled, the service checks at startup and every 24 hours.':
+      'pour lancer la recherche. Si vous activez la vérification automatique, le service recherche les mises à jour au démarrage puis toutes les 24 heures.',
+    'See the instructions for your system.': 'Consultez les instructions pour votre système.',
+    '★ Watch releases on GitHub': '★ Suivre les versions sur GitHub', '⬇ Download Latest': '⬇ Télécharger la dernière version',
     '⬇ Download Latest Release': '⬇ Télécharger la dernière version', '★ Star on GitHub': '★ Ajouter aux favoris sur GitHub',
 
     'Extend Akasha with': 'Akasha :',
-    'Browse the available skills. Ask the agent in chat to install from a URL or add files manually and reload.':
-      'Parcourez les compétences. Demandez à l’agent de les installer depuis une URL ou ajoutez les fichiers et rechargez la liste.',
-    'Install skills via the chat (ask the agent to install from a URL) or copy files into your data folder and run':
-      'Pour une installation manuelle, copiez les fichiers dans votre dossier de données et lancez',
-    '. To remove a skill, use': '. Pour supprimer une compétence, utilisez', 'in the chat.': 'dans la discussion.',
+    'Read the instructions in SKILL.md, then copy the install command and paste it into Akasha chat.':
+      'Lisez les instructions du fichier SKILL.md, puis copiez la commande d’installation dans la discussion avec Akasha.',
+    Type: 'Tapez', 'to check which skills are installed. To remove one, use': 'pour voir les compétences installées. Pour en supprimer une, utilisez',
+    'Write a skill': 'Créer une compétence',
+    'Create a SKILL.md file with a name, a description and instructions for the assistant.':
+      'Créez un fichier SKILL.md avec un nom, une description et des instructions pour l’assistant.',
+    'Read the docs →': 'Lire la documentation →',
     'Search skills…': 'Rechercher une compétence…', 'Filter by category': 'Filtrer par catégorie',
-    '🔌 Tool plugins': '🔌 Extensions d’outils',
-    'High-level WASM tool plugins (maps, charts, simulation, …). The list below loads from the':
-      'Extensions WASM pour les cartes, graphiques et simulations. À chaque visite, le site interroge le dépôt',
-    'repo on every visit — new or updated entries appear automatically after CI rebuilds':
-      'et affiche les nouveautés dès que l’intégration continue reconstruit',
-    on: 'sur', '⚖ Product comparison': '⚖ Comparatif', vs: 'et les', 'similar tools': 'outils similaires',
-    'Indicative comparison on a few axes. Products evolve quickly — check each vendor’s site before you decide.':
-      'Comparaison indicative. Les produits évoluent vite : consultez le site de chaque fournisseur avant de choisir.',
+    'Plugin catalog': 'Catalogue des extensions',
+    'Find tools and messaging channels in the': 'Retrouvez les outils et les canaux de messagerie dans le catalogue',
+    'catalog. Each entry links to its source files.': 'pour accéder aux fichiers sources de chaque extension.',
+    '⚖ Product comparison': '⚖ Comparatif', vs: 'et les', 'similar tools': 'outils similaires',
+    'Compare how each assistant handles a specific task. The links point to project documentation and release notes.':
+      'Comparez les assistants tâche par tâche. Les liens renvoient à la documentation et aux notes de version des projets.',
     '📋 Release Notes': '📋 Notes de version', "What's": 'Les', New: 'nouveautés',
-    'Full changelog and release history for every version of Akasha.':
-      'Historique et détail des changements de chaque version d’Akasha.',
-
-    'Everything you need to install, configure and extend Akasha.':
-      'Installer, configurer et étendre Akasha. Les articles techniques restent en anglais.',
+    'Download the latest build or select an earlier version to read its release notes.':
+      'Téléchargez la dernière version ou sélectionnez une version antérieure pour consulter les changements.',
+    'Installation, model settings and command reference.':
+      'Installation, réglages des modèles et commandes. Les articles techniques restent en anglais.',
+    "What's new (v0.13.4)": 'Nouveautés (v0.13.4)',
     'Documentation navigation': 'Sommaire de la documentation', 'Getting Started': 'Premiers pas',
     "What's new (v0.11.0)": 'Nouveautés (v0.11.0)', "What's new (v0.10.0)": 'Nouveautés (v0.10.0)',
     'API & plugins': 'API et extensions', 'First Run': 'Premier lancement', 'Using Akasha': 'Utiliser Akasha',

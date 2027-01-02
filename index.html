@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Akasha — Your Privacy-First Personal Assistant</title>
-  <meta name="description" content="Akasha — local-first AI assistant: daemon 24/7, embedded model by default, skills, policy-controlled tools, TUI & desktop." />
+  <title>Akasha | Your local AI assistant</title>
+  <meta name="description" content="Run Akasha on your computer. Chat with a local model, schedule tasks and choose which files and commands the assistant can use." />
   <meta name="theme-color" content="#8b5cf6" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,8 +13,8 @@
   <link rel="canonical" href="https://azerothl.github.io/Akasha_app/" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Akasha — Your Privacy-First Personal Assistant" />
-  <meta property="og:description" content="Akasha — local-first AI assistant: daemon 24/7, embedded model by default, skills, policy-controlled tools, TUI &amp; desktop." />
+  <meta property="og:title" content="Akasha | Your local AI assistant" />
+  <meta property="og:description" content="Run Akasha on your computer. Chat with a local model, schedule tasks and choose which files and commands the assistant can use." />
   <meta property="og:url" content="https://azerothl.github.io/Akasha_app/" />
   <meta property="og:image" content="https://azerothl.github.io/Akasha_app/assets/screenshots/v011-chat.jpg" />
   <script defer src="js/i18n.js"></script>
@@ -65,22 +65,22 @@
       <!-- Left column -->
       <div data-site-header>
         <div class="hero-eyebrow animate-fade-up">
-          <span>✦</span> Local-first · Daemon 24/7
+          <span>✦</span> Windows · Linux · macOS
         </div>
         <h1 class="hero-title animate-fade-up delay-1">
-          Meet <span class="gradient-text">Akasha</span><br />
-          Your AI<br />Assistant Stack
+          <span class="gradient-text">Akasha</span><br />
+          Your local AI assistant
         </h1>
         <p class="hero-desc animate-fade-up delay-2">
-          A <strong>daemon-backed</strong> assistant with TUI, desktop app, and optional chat channels.
-          <strong>Embedded model</strong> works out of the box — add <strong>Ollama</strong> or <strong>cloud APIs</strong> when you want heavier models. Local models run on your machine. Cloud models and web tools are optional. <code>tools_policy.yaml</code> controls file and command access.
+          Ask about a PDF or set a reminder from the desktop app or terminal.
+          Run a local model without a cloud account. If you choose a cloud model, Akasha sends the request to that provider.
         </p>
         <div class="hero-actions animate-fade-up delay-3">
           <a href="releases.html#downloads" class="btn btn-primary btn-lg">
-            ⬇ Download Free
+            ⬇ Download
           </a>
           <a href="docs.html" class="btn btn-outline btn-lg">
-            📖 Read Docs
+            📖 Docs
           </a>
         </div>
         <div class="hero-stats animate-fade-up delay-4">
@@ -89,12 +89,12 @@
             <div class="stat-label">Installable skills</div>
           </div>
           <div class="stat-item">
-            <div class="stat-value">Local-first</div>
-            <div class="stat-label">Optional cloud models</div>
+            <div class="stat-value">CPU</div>
+            <div class="stat-label">Local inference</div>
           </div>
           <div class="stat-item">
-            <div class="stat-value">24/7</div>
-            <div class="stat-label">Daemon &amp; auto-restart</div>
+            <div class="stat-value">3876</div>
+            <div class="stat-label">Default daemon port</div>
           </div>
         </div>
       </div>
@@ -120,69 +120,69 @@
   <div class="container">
     <div class="section-header reveal">
       <span class="section-eyebrow">✦ Core Features</span>
-      <h2 class="section-title">Everything you need, <span class="gradient-text">nothing you don't</span></h2>
-      <p class="section-desc">Run Akasha locally with an embedded model, connect an ESP32 over your LAN, or open <a href="docs.html#code-studio">Code Studio</a> for project workflows. <a href="docs.html#whats-new-v011">What's new</a> · <a href="releases.html">Release notes</a></p>
+      <h2 class="section-title">What you can do with <span class="gradient-text">Akasha</span></h2>
+      <p class="section-desc"><a href="docs.html#whats-new-v0134">Changes in v0.13.4</a> · <a href="releases.html">Release notes</a></p>
     </div>
     <div class="features-grid">
 
       <div class="card reveal delay-1">
         <div class="feature-icon" aria-hidden="true">🧠</div>
-        <h4 class="feature-title">Second Brain controls</h4>
-        <p class="feature-desc">No account required for the embedded path. Conversations and memory stay in <em>your</em> data directory, with dedicated controls to pause learning, inspect memory summaries, and clear context when needed.</p>
+        <h4 class="feature-title">Chat with a document</h4>
+        <p class="feature-desc">Attach a PDF or a text file and ask about a passage. Akasha treats the document as source material for the conversation.</p>
       </div>
 
       <div class="card reveal delay-2">
         <div class="feature-icon" aria-hidden="true">🛡️</div>
-        <h4 class="feature-title">Policy &amp; tools</h4>
-        <p class="feature-desc">Scoped file and command access via <code>tools_policy.yaml</code>, plus a permission center for persistent allow/deny decisions on sensitive actions.</p>
+        <h4 class="feature-title">File and command access</h4>
+        <p class="feature-desc">Use <code>tools_policy.yaml</code> to specify which folders Akasha can read and which commands it can run.</p>
       </div>
 
       <div class="card reveal delay-3">
         <div class="feature-icon" aria-hidden="true">⚙️</div>
-        <h4 class="feature-title">Daemon &amp; tasks</h4>
-        <p class="feature-desc">Background daemon with auto-restart. Task lifecycle, schedules, and calendar integrations — built for always-on use, not only ad-hoc chat.</p>
+        <h4 class="feature-title">Scheduled tasks</h4>
+        <p class="feature-desc">Set a reminder in chat. The background service handles scheduled tasks while it runs, even if you close the chat window.</p>
       </div>
 
       <div class="card reveal delay-1">
         <div class="feature-icon" aria-hidden="true">📊</div>
-        <h4 class="feature-title">Observability</h4>
-        <p class="feature-desc">Timeline and metrics over HTTP for operators and integrators. Router tab in the TUI for model routing at a glance.</p>
+        <h4 class="feature-title">Model selection</h4>
+        <p class="feature-desc">Check the Router tab in the terminal to see which model handles each task. You can also connect Ollama or a cloud provider.</p>
       </div>
 
       <div class="card reveal delay-2">
         <div class="feature-icon" aria-hidden="true">🧩</div>
-        <h4 class="feature-title">Skills &amp; plugins</h4>
-        <p class="feature-desc">Install skills from URLs or drop folders in your data dir. <code>/skills reload</code> in chat. Plugins extend channels and tools.</p>
+        <h4 class="feature-title">Skills and plugins</h4>
+        <p class="feature-desc">A <a href="skills.html">skill</a> gives Akasha instructions for a task. A <a href="plugins.html">plugin</a> adds a tool or a connection to another service.</p>
       </div>
 
       <div class="card reveal delay-3">
         <div class="feature-icon" aria-hidden="true">✅</div>
-        <h4 class="feature-title">Review queue &amp; audit trail</h4>
-        <p class="feature-desc">Sensitive actions can be queued for approval with explicit decision history (pending/approved/denied/expired), plus compact operator summaries after task completion.</p>
+        <h4 class="feature-title">Permission requests</h4>
+        <p class="feature-desc">Approve or deny a pending action in the <a href="docs.html#safety-queue">review queue</a>. You can save a decision for future requests.</p>
       </div>
 
       <div class="card reveal delay-3">
         <div class="feature-icon" aria-hidden="true">🌗</div>
-        <h4 class="feature-title">TUI &amp; desktop</h4>
-        <p class="feature-desc"><code>akasha tui</code> — Chat, Scheduled returns, Router, Doc, Tasks, Calendar, Memory. Desktop app: Settings, user RAG, <strong>project graph</strong> (multi-folder), <strong>Mission</strong> tab, attachments. Optional Slack, Discord, Telegram.</p>
+        <h4 class="feature-title">Memory</h4>
+        <p class="feature-desc">Inspect memory summaries in the desktop app. You can pause learning or clear the current context.</p>
       </div>
 
       <div class="card reveal delay-1">
         <div class="feature-icon" aria-hidden="true">🗣️</div>
-        <h4 class="feature-title">Natural language</h4>
-        <p class="feature-desc">Talk normally; the agent picks tools and skills. Slash commands for power users (<code>/help</code>, <code>/models</code>, …).</p>
+        <h4 class="feature-title">Voice over your network</h4>
+        <p class="feature-desc">Pair an ESP32 running the experimental <a href="docs.html#companion">Companion firmware</a>. The Akasha service handles speech recognition and synthesis.</p>
       </div>
 
       <div class="card reveal delay-2">
         <div class="feature-icon" aria-hidden="true">🔄</div>
-        <h4 class="feature-title">Stay updated</h4>
-        <p class="feature-desc"><code>akasha update check</code> / <code>akasha update install</code> point to this site’s releases.</p>
+        <h4 class="feature-title">Code Studio</h4>
+        <p class="feature-desc">Open <a href="docs.html#code-studio">Code Studio</a> from the module catalog to follow a project and see which worker has each task.</p>
       </div>
 
       <div class="card reveal delay-3">
         <div class="feature-icon" aria-hidden="true">⚖️</div>
-        <h4 class="feature-title">Compare</h4>
-        <p class="feature-desc">See how Akasha differs from OpenClaw, Claude Code, Cursor, Hermes Agent, Mercury Agent, and similar tools — <a href="compare.html">comparison table →</a></p>
+        <h4 class="feature-title">Updates</h4>
+        <p class="feature-desc">Run <code>akasha update check</code> to check for a release. The <a href="docs.html#update-api">update guide</a> explains how to install it on your system.</p>
       </div>
 
     </div>
@@ -216,36 +216,26 @@
     <div class="section-header reveal">
       <span class="section-eyebrow">⚙ How it works</span>
       <h2 class="section-title">Get started in <span class="gradient-text">3 steps</span></h2>
-      <p class="section-desc">Install Akasha and run the first-use wizard. A local model download may be required.</p>
+      <p class="section-desc">Choose the full package for your system. You may need an internet connection to download model files on first use.</p>
     </div>
     <div class="features-grid">
 
       <div class="card reveal">
         <div class="feature-icon" style="background:rgba(6,182,212,.12);border-color:rgba(6,182,212,.3);color:var(--cyan-light)">①</div>
-        <h4 class="feature-title">Download &amp; extract</h4>
-        <p class="feature-desc">Download the <strong>akasha-full-&lt;os&gt;</strong> archive from the Releases page and extract it. <strong>Windows:</strong> double-click <code>INSTALL.cmd</code> or run <code>.\scripts\setup.ps1</code>. <strong>Linux / macOS:</strong> run <code>chmod +x scripts/setup.sh &amp;&amp; ./scripts/setup.sh</code>. Then <code>akasha init</code> and <code>akasha start</code>.</p>
-        <div style="margin-top:16px">
-          <code>akasha init</code> then <code>akasha start</code>
-        </div>
-        <p style="margin-top:12px;font-size:0.9rem;color:var(--text-muted)">Run <code>akasha start</code> from the extract folder so the Doc tab shows the user guide.</p>
+        <h4 class="feature-title">Extract the archive</h4>
+        <p class="feature-desc">On the <a href="releases.html#downloads">downloads page</a>, choose a file marked <em>full</em>. For an NVIDIA GPU on Windows, see the <a href="docs.html#installation-cuda">CUDA instructions</a>.</p>
       </div>
 
       <div class="card reveal delay-1">
         <div class="feature-icon" style="background:rgba(139,92,246,.12);border-color:rgba(139,92,246,.3);color:var(--purple-light)">②</div>
-        <h4 class="feature-title">Add skills (optional)</h4>
-        <p class="feature-desc">Ask the agent in chat to install a skill from a URL, or copy skill files into the data folder and type <code>/skills reload</code> in the chat.</p>
-        <div style="margin-top:16px">
-          <code>In chat: &quot;Install the calculator skill from …&quot;</code>
-        </div>
+        <h4 class="feature-title">Run setup</h4>
+        <p class="feature-desc">On Windows, double-click <code>INSTALL.cmd</code>. On Linux or macOS, run <code>chmod +x scripts/install.sh &amp;&amp; bash scripts/setup.sh</code> in the extracted folder. Choose whether to install the desktop app and start the service at login.</p>
       </div>
 
       <div class="card reveal delay-2">
         <div class="feature-icon" style="background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.3);color:#34d399">③</div>
-        <h4 class="feature-title">Start chatting</h4>
-        <p class="feature-desc">Run <code>akasha tui</code> for the terminal interface, or launch the desktop app. Chat naturally; the agent uses tools and skills as needed.</p>
-        <div style="margin-top:16px">
-          <code>akasha tui</code>
-        </div>
+        <h4 class="feature-title">Open a chat</h4>
+        <p class="feature-desc">Launch the desktop app or open a new terminal and run <code>akasha tui</code>. Type <code>/models</code> to see the available models.</p>
       </div>
 
     </div>
@@ -257,8 +247,8 @@
   <div class="container">
     <div class="section-header reveal">
       <span class="section-eyebrow">🧩 Skills Library</span>
-      <h2 class="section-title">Extend with <span class="gradient-text">powerful skills</span></h2>
-      <p class="section-desc">Choose from a growing library. Install via the chat (ask the agent to install from a URL) or copy files into your data folder and run <code>/skills reload</code>.</p>
+      <h2 class="section-title">Install a <span class="gradient-text">skill</span></h2>
+      <p class="section-desc">Open a skill in the library, review its instructions and paste the install command into chat.</p>
     </div>
     <div class="features-grid">
       <div class="card card-sm reveal">
@@ -269,17 +259,17 @@
             <div style="font-size:.75rem;color:var(--text-muted)">Math and unit conversions</div>
           </div>
         </div>
-        <div class="install-code" style="font-size:.75rem"><code>In chat: &quot;Install the calculator skill from …&quot;</code></div>
+        <a href="https://github.com/azerothl/Akasha_skills/tree/main/skills/calculator">Read the Calculator instructions</a>
       </div>
       <div class="card card-sm reveal delay-2">
         <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px">
           <span style="font-size:1.5rem">🧩</span>
           <div>
-            <div style="font-weight:700">More skills</div>
-            <div style="font-size:.75rem;color:var(--text-muted)">Browse the library below</div>
+            <div style="font-weight:700">API Spec Consumer</div>
+            <div style="font-size:.75rem;color:var(--text-muted)">Summarize an OpenAPI specification and write curl examples.</div>
           </div>
         </div>
-        <div class="install-code" style="font-size:.75rem"><a href="skills.html">View all skills →</a></div>
+        <a href="https://github.com/azerothl/Akasha_skills/tree/main/skills/api-spec-consumer">Read the API Spec Consumer instructions</a>
       </div>
     </div>
     <div class="text-center mt-lg reveal">
@@ -292,8 +282,8 @@
 <section class="section-sm">
   <div class="container">
     <div class="cta-strip reveal">
-      <h2>Ready to try <span class="gradient-text">Akasha</span>?</h2>
-      <p>Download for free, no account required. Your data stays yours.</p>
+      <h2>Download <span class="gradient-text">Akasha</span></h2>
+      <p>The full archive includes the background service and the desktop app.</p>
       <div class="btn-group">
         <a href="releases.html#downloads" class="btn btn-primary btn-lg">
           ⬇ Download Latest Release

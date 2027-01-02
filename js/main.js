@@ -244,7 +244,7 @@ function renderSkills(skills) {
     return;
   }
 
-  const agentPrompt = (url) => `Download the skill at this url ${url} and follow the SKILL.md instructions.`;
+  const agentPrompt = (url) => `/skills install ${url}`;
   grid.innerHTML = skills.map(s => {
     const tags = (s.tags || []).slice(0, 4).map(t => `<span class="skill-tag">#${t}</span>`).join('');
     const versionBadge = s.version ? `<span class="badge badge-purple">${displayVersion(s.version)}</span>` : '';
@@ -252,10 +252,10 @@ function renderSkills(skills) {
       ? '<div class="skill-install-block"><span class="skill-install-muted">Coming soon</span></div>'
       : (s.install_url
         ? `<div class="skill-install-block">
-            <p class="skill-install-prompt">${agentPrompt('[url]')}</p>
+            <p class="skill-install-prompt">${agentPrompt('URL')}</p>
             <div class="skill-install-actions">
-              <button type="button" class="btn btn-outline btn-sm skill-copy-prompt" data-prompt="${(agentPrompt(s.install_url)).replace(/"/g, '&quot;')}" title="Copy prompt for agent">📋 Copy prompt</button>
-              <a href="${s.install_url}" target="_blank" rel="noopener" class="btn btn-primary btn-sm skill-download-btn">⬇ Download skill</a>
+              <button type="button" class="btn btn-outline btn-sm skill-copy-prompt" data-prompt="${(agentPrompt(s.install_url)).replace(/"/g, '&quot;')}" title="Copy install command">Copy command</button>
+              <a href="${s.install_url}" target="_blank" rel="noopener" class="btn btn-primary btn-sm skill-download-btn">Read SKILL.md</a>
             </div>
           </div>`
         : `<div class="install-code"><code>${(s.install_command || '').replace(/</g, '&lt;')}</code><button class="copy-btn" title="Copy" data-cmd="${(s.install_command || '').replace(/"/g, '&quot;')}" aria-label="Copy">📋</button></div>`);
@@ -294,14 +294,14 @@ function renderSkills(skills) {
     });
   });
 
-  // Copy prompt for agent (install_url skills)
+  // Copy install command (install_url skills)
   $$('.skill-copy-prompt').forEach(btn => {
     btn.addEventListener('click', () => {
       const prompt = btn.dataset.prompt || '';
       navigator.clipboard?.writeText(prompt).then(() => {
         const label = btn.textContent;
         btn.textContent = '✅ Copied!';
-        toast('Prompt copied! Paste in chat for the agent.', 'success');
+        toast('Paste the command into Akasha chat.', 'success');
         setTimeout(() => { btn.textContent = label; }, 2000);
       });
     });
@@ -395,14 +395,15 @@ const RELEASE_ASSETS = [
   { name: 'akasha-full-linux-x86_64.zip', label: 'Linux (full)', os: 'linux' },
   { name: 'akasha-full-macos-x86_64.zip', label: 'macOS Intel (full)', os: 'macos' },
   { name: 'akasha-full-macos-aarch64.zip', label: 'macOS Apple Silicon (full)', os: 'macos' },
-  { name: 'akasha-windows-x86_64.zip', label: 'Windows (CLI only)', os: 'windows' },
-  { name: 'akasha-windows-x86_64-cuda.zip', label: 'Windows (CLI, NVIDIA CUDA)', os: 'windows' },
-  { name: 'akasha-linux-x86_64.zip', label: 'Linux (CLI only)', os: 'linux' },
-  { name: 'akasha-macos-x86_64.zip', label: 'macOS Intel (CLI only)', os: 'macos' },
-  { name: 'akasha-macos-aarch64.zip', label: 'macOS Apple Silicon (CLI only)', os: 'macos' },
+  { name: 'akasha-windows-x86_64.zip', label: 'Windows (CLI + daemon + TUI)', os: 'windows' },
+  { name: 'akasha-windows-x86_64-cuda.zip', label: 'Windows (CLI + daemon + TUI, NVIDIA CUDA)', os: 'windows' },
+  { name: 'akasha-linux-x86_64.zip', label: 'Linux (CLI + daemon + TUI)', os: 'linux' },
+  { name: 'akasha-macos-x86_64.zip', label: 'macOS Intel (CLI + daemon + TUI)', os: 'macos' },
+  { name: 'akasha-macos-aarch64.zip', label: 'macOS Apple Silicon (CLI + daemon + TUI)', os: 'macos' },
   { name: 'akasha-ui-windows.zip', label: 'Windows (Desktop)', os: 'windows' },
   { name: 'akasha-ui-linux.zip', label: 'Linux (Desktop)', os: 'linux' },
-  { name: 'akasha-ui-macos.zip', label: 'macOS (Desktop)', os: 'macos' },
+  { name: 'akasha-ui-macos-x86_64.zip', label: 'macOS Intel (Desktop)', os: 'macos' },
+  { name: 'akasha-ui-macos-aarch64.zip', label: 'macOS Apple Silicon (Desktop)', os: 'macos' },
 ];
 const GITHUB_RELEASE_BASE = 'https://github.com/azerothl/Akasha_app/releases/download';
 
@@ -443,11 +444,13 @@ function renderReleases(releases, container, sidebar) {
     const assetLinks = RELEASE_ASSETS.map(a =>
       `<a href="${assetDownloadUrl(tag, a.name)}" class="btn btn-outline btn-sm release-asset-btn" target="_blank" rel="noopener">${a.label}</a>`
     ).join('');
-    const oneLinerWin = 'powershell -ExecutionPolicy Bypass -c "irm https://raw.githubusercontent.com/azerothl/Akasha_app/main/scripts/get-akasha.ps1 | iex"';
-    const oneLinerUnix = 'curl -sSL https://raw.githubusercontent.com/azerothl/Akasha_app/main/scripts/get-akasha.sh | bash';
     const downloadBlock = isLatest
-      ? `<div class="release-downloads reveal"><p class="release-downloads-note"><strong>One-line install:</strong> paste in your terminal — Windows: <code style="font-size:.85em">${oneLinerWin.replace(/"/g, '&quot;')}</code> · Linux/macOS: <code style="font-size:.85em">${oneLinerUnix}</code> (CPU embedded model; see <a href="${docs}#installation-cuda">CUDA build</a> for NVIDIA GPU).</p><p class="release-downloads-note">Or download the archive for your OS below. Full zip: Windows users double-click <code>INSTALL.cmd</code> after extracting; Linux/macOS run <code>chmod +x scripts/setup.sh &amp;&amp; ./scripts/setup.sh</code>. Do not use the &quot;Source code (zip)&quot; links on GitHub.</p><div class="release-asset-list">${assetLinks}</div></div>`
-      : (r.download_url ? `<a href="${r.download_url}" class="btn btn-outline btn-sm mt-md" target="_blank" rel="noopener">View release on GitHub</a>` : '');
+      ? `<div class="release-downloads">
+          <p class="release-downloads-note">For a first installation, choose a full ZIP. It includes the desktop app and the background service. For NVIDIA on Windows, see the <a href="${docs}#installation-cuda">CUDA build</a>.</p>
+          <div class="release-asset-list">${assetLinks}</div>
+          <p class="release-downloads-note">Extract the full ZIP. On Windows, double-click <code>INSTALL.cmd</code>. See the <a href="${docs}#installation">setup guide</a> for Linux, macOS and terminal installation commands.</p>
+        </div>`
+      : '';
     return `
     <div class="release-item reveal" id="release-${r.version.replace(/\./g, '-')}">
       <div class="release-header">
@@ -456,8 +459,8 @@ function renderReleases(releases, container, sidebar) {
         ${isLatest ? '<span class="badge badge-green">Latest</span>' : ''}
         <span class="release-date">📅 ${formatDate(r.date)}</span>
       </div>
-      <div class="release-description">${markdownToSafeHtml(r.description)}</div>
       ${downloadBlock}
+      <div class="release-description">${markdownToSafeHtml(r.description)}</div>
       <div class="release-changes">
         ${r.changes.map(c => `
           <div class="change-item">
@@ -466,7 +469,7 @@ function renderReleases(releases, container, sidebar) {
           </div>
         `).join('')}
       </div>
-      ${!isLatest && r.download_url ? `<a href="${r.download_url}" class="btn btn-outline btn-sm mt-md" target="_blank" rel="noopener">View release on GitHub</a>` : ''}
+      ${r.download_url ? `<a href="${r.download_url}" class="btn btn-outline btn-sm mt-md" target="_blank" rel="noopener">View release on GitHub</a>` : ''}
     </div>
   `}).join('');
 
@@ -481,6 +484,7 @@ function renderReleases(releases, container, sidebar) {
   }
 
   initReveal();
+  if (location.hash.startsWith('#release-')) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
 
 /* ── Version check ──────────────────────────────────────────────── */
@@ -561,7 +565,7 @@ function starRating(rating) {
 
 function formatDate(dateStr) {
   const d = new Date(dateStr);
-  return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 }
 
 /** Escape HTML for fallback when markdown libs are unavailable */

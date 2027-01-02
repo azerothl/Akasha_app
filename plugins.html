@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Plugins — Akasha</title>
-  <meta name="description" content="Browse tool plugins for Akasha — maps, graphs, simulation, and more. Catalog syncs with the Akasha_plugins repository." />
+  <meta name="description" content="Browse Akasha tool and channel plugins. Check permissions and find the source files for each plugin." />
   <meta name="theme-color" content="#8b5cf6" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,7 +14,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Plugins — Akasha" />
-  <meta property="og:description" content="Browse tool plugins for Akasha — maps, graphs, simulation, and more. Catalog syncs with the Akasha_plugins repository." />
+  <meta property="og:description" content="Browse Akasha tool and channel plugins. Check permissions and find the source files for each plugin." />
   <meta property="og:url" content="https://azerothl.github.io/Akasha_app/plugins.html" />
   <meta property="og:image" content="https://azerothl.github.io/Akasha_app/assets/screenshots/v011-chat.jpg" />
   <script defer src="js/i18n.js"></script>
@@ -60,14 +60,14 @@
 <!-- ── Page header ── -->
 <div data-site-header style="padding-top: var(--nav-height); background: var(--bg-secondary); border-bottom: 1px solid var(--border);">
   <div class="container" style="padding-top: 48px; padding-bottom: 48px;">
-    <span class="section-eyebrow animate-fade-up">🔌 Tool plugins</span>
+    <span class="section-eyebrow animate-fade-up">Plugin catalog</span>
     <h1 class="animate-fade-up delay-1" style="margin-top: 14px; margin-bottom: 10px;">
       Akasha <span class="gradient-text">Plugins</span>
     </h1>
     <p class="animate-fade-up delay-2" style="max-width: 720px;">
-      High-level WASM tool plugins (maps, charts, simulation, …). The list below loads from the
+      Find tools and messaging channels in the
       <a href="https://github.com/azerothl/Akasha_plugins" target="_blank" rel="noopener">Akasha_plugins</a>
-      repo on every visit — new or updated entries appear automatically after CI rebuilds <code>plugins.json</code> on <code>main</code>.
+      catalog. Each entry links to its source files.
     </p>
   </div>
 </div>
@@ -85,14 +85,13 @@
     <div class="callout callout-tip reveal">
       <span class="callout-icon">💡</span>
       <div class="callout-body">
-        <strong>Install:</strong> use <code>akasha plugin install &lt;path&gt;</code> with a cloned plugin directory, or follow the README in each source folder.
-        <code>akasha plugin catalog</code> shows the bundled catalog; <a href="docs.html#commands">Documentation</a> covers plugin APIs and reputation reset.
+        Each source folder includes build instructions. For Graph Tool, follow the <a href="https://github.com/azerothl/Akasha_plugins/tree/main/plugins/graph">Graph README</a> to build <code>plugin.wasm</code>. From the repository root, run <code>akasha plugin install plugins/graph</code>. Matrix and CalDAV also require a separate service.
       </div>
     </div>
     <div class="callout callout-tip reveal" style="margin-top: 16px;">
       <span class="callout-icon">🛡️</span>
       <div class="callout-body">
-        <strong>Operator workflows:</strong> Use persistent decisions and the <a href="docs.html#safety-queue">safety review queue</a> to review plugin-powered actions. Task reports summarize outcomes.
+        Review the permissions in the plugin manifest. Use <code>akasha plugin list</code> to see installed plugins. The CLI command <code>akasha plugin catalog</code> reads a separate local file. See the <a href="docs.html#api-integration">plugin API</a> for details.
       </div>
     </div>
   </div>

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Documentation — Akasha</title>
-  <meta name="description" content="Official documentation for Akasha — your privacy-first personal assistant." />
+  <meta name="description" content="Install Akasha, choose a local model and configure permissions. Includes CLI commands and HTTP endpoints." />
   <meta name="theme-color" content="#8b5cf6" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,7 +14,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Documentation — Akasha" />
-  <meta property="og:description" content="Official documentation for Akasha — your privacy-first personal assistant." />
+  <meta property="og:description" content="Install Akasha, choose a local model and configure permissions. Includes CLI commands and HTTP endpoints." />
   <meta property="og:url" content="https://azerothl.github.io/Akasha_app/docs.html" />
   <meta property="og:image" content="https://azerothl.github.io/Akasha_app/assets/screenshots/v011-chat.jpg" />
   <script defer src="js/i18n.js"></script>
@@ -64,7 +64,7 @@
     <h1 class="animate-fade-up delay-1" style="margin-top: 14px; margin-bottom: 10px;">
       Akasha <span class="gradient-text">Docs</span>
     </h1>
-    <p class="animate-fade-up delay-2">Everything you need to install, configure and extend Akasha.</p>
+    <p class="animate-fade-up delay-2">Installation, model settings and command reference.</p>
   </div>
 </div>
 
@@ -78,6 +78,7 @@
         <div class="docs-nav-section">
           <div class="docs-nav-title">Getting Started</div>
           <a href="#getting-started" class="docs-nav-link" data-target="getting-started">Introduction</a>
+          <a href="#whats-new-v0134" class="docs-nav-link" data-target="whats-new-v0134">What's new (v0.13.4)</a>
           <a href="#whats-new-v011" class="docs-nav-link" data-target="whats-new-v011">What's new (v0.11.0)</a>
           <a href="#whats-new" class="docs-nav-link" data-target="whats-new">What's new (v0.10.0)</a>
           <a href="#api-integration" class="docs-nav-link" data-target="api-integration">API &amp; plugins</a>
@@ -133,26 +134,14 @@
         <!-- Introduction -->
         <article class="docs-article" id="getting-started">
           <h2>Introduction</h2>
-          <p>
-            <strong>Akasha</strong> is a privacy-first personal assistant built around a <strong>long-running daemon</strong>.
-            With the <strong>embedded model</strong>, you get answers without signing up or calling the cloud.
-            You can add <strong>Ollama</strong> or <strong>OpenAI / OpenRouter</strong> when you need larger models — keys stay in your local vault.
-          </p>
-          <p>
-            Skills extend what the agent can do (calculator, custom workflows, …). Optional channels (Telegram, Slack, Discord) let the same daemon serve multiple interfaces.
-          </p>
-          <div class="callout callout-tip">
-            <span class="callout-icon">💡</span>
-            <div class="callout-body">
-              <strong>Quick start:</strong> Jump straight to <a href="#installation" class="docs-nav-link" data-target="installation" style="display:inline;padding:0;border:none">Installation</a> if you just want to get running.
-            </div>
-          </div>
+          <p>Akasha runs a background service on your computer. The desktop app and terminal both connect to it. You can also connect Telegram, Slack or Discord.</p>
+          <p>Start with the <a href="#installation">installation guide</a>. If you already have Akasha, check the <a href="#update-api">update instructions for your system</a>.</p>
           <h3>Key principles</h3>
           <ul>
-            <li><strong>Local-first</strong> — data directory on your machine; no mandatory cloud account.</li>
-            <li><strong>Explicit trust</strong> — the tools policy controls which files and commands the agent can access.</li>
-            <li><strong>Extensible</strong> — skills, plugins, optional channels.</li>
-            <li><strong>Binary distribution</strong> — official prebuilt releases on this site; engine source is on <a href="https://github.com/azerothl/Akasha" target="_blank" rel="noopener">GitHub</a> under Apache-2.0 (build from source or use these binaries).</li>
+            <li><strong>Local models</strong>. You can run Akasha without a cloud account. The first run may download model files. If you choose a remote provider, it receives the requests routed to it.</li>
+            <li><strong>Tool permissions</strong>. Set file and command access in <a href="#tools-policy"><code>tools_policy.yaml</code></a>.</li>
+            <li><strong>Extensions</strong>. Add instructions with <a href="skills.html">skills</a> or install <a href="plugins.html">plugins</a> for tools and channels.</li>
+            <li>Download <a href="releases.html#downloads">prebuilt packages</a> or build the <a href="https://github.com/azerothl/Akasha">Apache-2.0 engine</a> from source.</li>
           </ul>
           <h3>Interface screenshots</h3>
           <p>Akasha v0.11.0 in English, captured with example conversations, tasks, and usage data.</p>
@@ -176,14 +165,32 @@
           </div>
         </article>
 
+        <article class="docs-article" id="whats-new-v0134">
+          <h2>What's new in v0.13.4</h2>
+          <p>Released on 1 January 2027. See the <a href="https://github.com/azerothl/Akasha/releases/tag/v0.13.4">release notes</a> for the individual changes.</p>
+          <h3>Chat and attachments</h3>
+          <p>You can ask a follow-up question about a PDF or text attachment in the same conversation. Akasha marks the document as source material for the model.</p>
+          <p>If a reminder includes an ambiguous delay, Akasha can ask you to clarify the time.</p>
+          <h3>First launch and updates</h3>
+          <p>Akasha now includes calibration profiles for first use. On Linux and macOS, the desktop app can download and verify an update archive. You still need to extract and install it. See <a href="#update-api">how updates work</a>.</p>
+          <h3>Code Studio</h3>
+          <p><a href="#code-studio">Code Studio</a> reserves part of the task budget for required checks before it spends any on optional evidence. If a file excerpt ends early, the reviewer can request the missing lines.</p>
+          <p><a href="https://github.com/azerothl/Akasha/compare/v0.13.3...v0.13.4">Changes since v0.13.3</a> · <a href="releases.html">Earlier versions</a></p>
+          <h3>Upgrading from v0.11?</h3>
+          <p>In v0.12.0, Code Studio added Kanban tickets that retain their state when work resumes. Companion devices now need a pairing secret and a device token.</p>
+          <p>Since v0.12.1, you can launch Code Studio from the module catalog. Strict free mode blocks paid model routes if no compatible free model is available.</p>
+          <p>In v0.13.0, Akasha added an optional local connection to Akasha Brain. You can review its proposals and decide which ones to apply. Akasha Brain is a separate project.</p>
+          <p><a href="https://github.com/azerothl/Akasha/blob/v0.13.4/docs/user/nouveautes.md">Version history in French</a></p>
+        </article>
+
         <article class="docs-article" id="whats-new-v011">
           <h2>What's new in v0.11.0</h2>
           <ul>
             <li>Connect external tools through the MCP stdio runtime. Validate or probe servers, discover tools, and control agent access through the tools policy.</li>
             <li>Inspect the daemon’s effective capabilities through <code>GET /api/capabilities</code>.</li>
             <li>Watch cron completions for agent wakeups, and inspect or cancel subtask trees from Active Work.</li>
-            <li>The Akasha engine is licensed under Apache-2.0. Agent-runtime benchmarks use mock fixtures. Qwen2.5-1.5B remains the default CUDA model.</li>
-            <li>Rbitnet and DLM remain experimental and unsuitable for production deployment.</li>
+            <li>The Akasha engine is licensed under Apache-2.0. Agent-runtime benchmarks use mock fixtures. The default CUDA model in v0.11.0 was Qwen2.5-1.5B.</li>
+            <li>In v0.11.0, Rbitnet and DLM were experimental and unsuitable for production. See the <a href="#rbitnet">current Rbitnet setup</a>.</li>
           </ul>
           <p>See <a href="#hermes-mcp">MCP commands and policy</a> and the <a href="releases.html">release history</a> for later versions.</p>
         </article>
@@ -246,10 +253,10 @@
             <li><strong>Metrics</strong> — operational counters and health-style signals.</li>
             <li><strong>Agents</strong> — <code>GET /api/agents</code> — loaded agents (exact paths as in your build).</li>
           </ul>
-          <h3>Plugin HTTP API (overview)</h3>
-          <p>Typical endpoints (v0.7+); mission endpoints (v0.8+):</p>
+          <h3>Plugin HTTP API</h3>
           <ul>
             <li><code>GET /api/capabilities</code> (v0.11+) — effective tool and runtime capabilities exposed by this daemon.</li>
+            <li><code>GET /api/plugins/catalog</code> lists remote catalog entries.</li>
             <li><code>GET /api/plugins</code> — installed plugins, scores, disabled-by-reputation state.</li>
             <li><code>POST /api/plugins/reload</code> — reload plugin manifests without restarting the daemon.</li>
             <li><code>POST /api/plugins/reputation/reset</code> — body <code>{"plugin_id":"&lt;id&gt;"}</code> to reset one plugin, or empty body / omit id to reset all.</li>
@@ -293,47 +300,55 @@
           <h3>Requirements</h3>
           <ul>
             <li>Prebuilt platforms: Windows x64, Linux x86_64, and macOS Intel or Apple Silicon. See the <a href="releases.html#downloads">downloads</a> for available builds.</li>
-            <li><strong>Embedded model by default</strong> — no external installation required for core use. Ollama and cloud providers (OpenRouter, OpenAI) are optional; configure them during <code>akasha init</code> if you want to use them.</li>
+            <li>You can use the embedded model without installing Ollama. Allow for a model download on first use. To use OpenRouter or OpenAI, configure the provider and an API key.</li>
           </ul>
-          <h3>One-line install</h3>
-          <p>Paste one of these commands in your terminal to download, install, and configure Akasha (daemon auto-start and optional config wizard).</p>
-          <p><strong>Windows</strong> (PowerShell):</p>
+          <h3>Install from a ZIP file</h3>
+          <p>Choose an <code>akasha-full-*</code> archive from <a href="releases.html#downloads">Downloads</a>. Pick the build for your processor. On macOS, choose Apple Silicon for an M-series Mac or Intel for an Intel Mac.</p>
+          <p>The full package includes the CLI, background service, terminal interface and desktop app. The CLI package omits the desktop app. Choose a desktop-only archive if you already have the service.</p>
+          <ol>
+            <li>Extract the ZIP and open the resulting folder.</li>
+            <li>On Windows, double-click <code>INSTALL.cmd</code>. On Linux or macOS, open a terminal there and run <code>chmod +x scripts/install.sh &amp;&amp; bash scripts/setup.sh</code>.</li>
+            <li>Follow the prompts to set up Akasha. You can choose whether to start the service at login. Open the desktop app if you installed it, or run <code>akasha tui</code> in a new terminal.</li>
+          </ol>
+          <p>On Linux and macOS, Bash runs <code>setup.sh</code>, which starts <code>install.sh</code> directly. The command above gives that second script permission to run.</p>
+          <h3>Install from a terminal</h3>
+          <p>These commands download and run the installer for the full package with automatic startup enabled. You can inspect the <a href="https://github.com/azerothl/Akasha_app/tree/main/scripts">installer scripts</a> first.</p>
+          <h4>Windows PowerShell</h4>
+          <p>This installs the CPU build. For an NVIDIA GPU, use the <a href="#installation-cuda">CUDA installer</a>.</p>
           <pre><code>powershell -ExecutionPolicy Bypass -c "irm https://raw.githubusercontent.com/azerothl/Akasha_app/main/scripts/get-akasha.ps1 | iex"</code></pre>
-          <p><strong>Linux / macOS</strong>:</p>
-          <pre><code>curl -sSL https://raw.githubusercontent.com/azerothl/Akasha_app/main/scripts/get-akasha.sh | bash</code></pre>
-          <h3>Download (manual)</h3>
-          <p>Go to the <a href="releases.html">Releases</a> page on this site or <a href="https://github.com/azerothl/Akasha_app/releases" target="_blank" rel="noopener">GitHub Releases (Akasha_app)</a> — <strong>binaries are published here</strong> (public mirror). For a complete install, download <strong>akasha-full-&lt;os&gt;</strong> (CLI + daemon + TUI + desktop bundle + scripts). Extract to e.g. <code>C:\Akasha</code> or <code>~/Akasha</code>.</p>
-          <p><strong>Windows:</strong> double-click <code>INSTALL.cmd</code> at the root of the extracted folder to run the installer (no PowerShell execution policy prompt), or run <code>.\scripts\setup.ps1</code>. <strong>Linux / macOS:</strong> run <code>chmod +x scripts/setup.sh &amp;&amp; ./scripts/setup.sh</code>.</p>
-          <p>You get the <code>akasha</code> (or <code>akasha.exe</code>), <code>akasha-daemon</code>, <code>akasha-tui</code> executables, a <code>docs</code> folder with the user guide, and in the full zip a <code>ui</code> subfolder with the desktop app installer.</p>
-          <h3 id="installation-cuda">Windows with NVIDIA GPU (CUDA build)</h3>
-          <p>For fast local inference on an <strong>NVIDIA GPU</strong>, download <strong>akasha-windows-x86_64-cuda.zip</strong> (CLI) or <strong>akasha-full-windows-x86_64-cuda.zip</strong> (CLI + desktop UI + scripts) from <a href="releases.html#downloads">Releases</a>. Requires recent NVIDIA drivers (<code>nvcuda.dll</code>); the archive includes CUDA runtime DLLs — no CUDA Toolkit install needed. One-liner GPU: <code>get-akasha-cuda.ps1</code> or <code>get-akasha.ps1 -Cuda</code>.</p>
-          <pre><code>Expand-Archive .\akasha-windows-x86_64-cuda.zip -DestinationPath C:\Akasha -Force
-cd C:\Akasha
-.\scripts\setup.ps1 -InstallDir C:\Akasha
-.\akasha.exe config models embedded-download
-.\akasha.exe init
-.\akasha.exe start</code></pre>
-          <p>Optional desktop UI: also install <strong>akasha-ui-windows.zip</strong> from the same release page.</p>
-          <h3>First run (Linux / macOS)</h3>
+          <h4>Linux and macOS</h4>
+          <p>The installer requires Bash, curl and unzip.</p>
+          <pre><code>curl -fsSL https://raw.githubusercontent.com/azerothl/Akasha_app/main/scripts/get-akasha.sh | bash</code></pre>
+          <h3 id="installation-cuda">Windows with an NVIDIA GPU</h3>
+          <p>For the desktop app and CLI, choose <code>akasha-full-windows-x86_64-cuda.zip</code>. For the CLI package alone, choose <code>akasha-windows-x86_64-cuda.zip</code>. Both include the CUDA runtime. Install a recent NVIDIA driver. You can skip the CUDA Toolkit.</p>
+          <p>To install the full CUDA package from PowerShell, run this command instead of the standard installer.</p>
+          <pre><code>powershell -ExecutionPolicy Bypass -c "irm https://raw.githubusercontent.com/azerothl/Akasha_app/main/scripts/get-akasha-cuda.ps1 | iex"</code></pre>
+          <p>If you skipped the GGUF model download during setup, use the desktop wizard or run <code>akasha config models embedded-download</code> in a new terminal.</p>
+          <h3 id="rbitnet">Run Rbitnet from the desktop app</h3>
+          <p>In Cookbook, open Models and select <strong>Download and start Rbitnet</strong>. Leave <strong>Use for chat</strong> selected to download the model and tokenizer. Once the server is ready, Akasha sets Rbitnet as the primary model for conversation.</p>
+          <p>Treat this integration as experimental. Akasha v0.13.4 checks the runtime archive against its SHA-256 digest. The Windows CUDA package requires a compatible NVIDIA GPU and driver. See the <a href="https://github.com/azerothl/Akasha/blob/v0.13.4/README.md#démarrer-rbitnet-depuis-akasha">platform requirements and model sizes</a> before downloading.</p>
+          <h3>Run directly from an extracted package</h3>
+          <p>Use the following commands only if you skipped setup. Run them in the extracted folder.</p>
+          <h4>Linux and macOS</h4>
           <pre><code>chmod +x akasha akasha-daemon akasha-tui
 ./akasha init
 ./akasha start
 ./akasha tui   # terminal interface</code></pre>
-          <h3>First run (Windows)</h3>
+          <h4>Windows</h4>
           <pre><code>.\akasha.exe init
 .\akasha.exe start
 .\akasha.exe tui   # terminal interface</code></pre>
-          <p>Run <code>akasha up</code> for the one-command always-on flow (ensure running + health check), or <code>akasha start</code> for manual startup. Keep running from the extracted folder so the in-app <strong>Doc</strong> tab can show the user guide (served from local <code>docs</code>).</p>
+          <p>Start the service from the directory containing <code>docs</code> so the Doc tab can display the local guide.</p>
         </article>
 
         <!-- First run -->
         <article class="docs-article" id="first-run">
           <h2>First Run</h2>
-          <p><code>akasha init</code> runs an interactive setup: LLM provider (embedded, Ollama, OpenRouter, OpenAI), vault, optional channels, and optional <strong>Docker services</strong> (Ollama, TTS/STT, BitNet) if the <strong>akasha-models</strong> compose directory is found — set <code>AKASHA_MODELS_DIR</code> or use <code>akasha services install --compose-dir …</code> later. Use <code>akasha init --defaults</code> for minimal setup without prompts.</p>
-          <p>Then start the daemon and open the interface:</p>
-          <pre><code>akasha up         # ensure daemon is running + verify status
-akasha start      # background daemon (auto-restart on crash)
-akasha tui        # terminal UI: Chat, Scheduled returns, Router, Doc, Tasks, Calendar, Memory</code></pre>
+          <p>Run <code>akasha init</code> to choose a model provider and configure your vault. The wizard also lets you connect messaging channels. On a new profile, <code>akasha init --defaults</code> selects Ollama if it detects a running instance. Otherwise it selects the embedded model.</p>
+          <p>For optional Docker services such as Ollama, speech processing or BitNet, point <code>AKASHA_MODELS_DIR</code> to the <code>akasha-models</code> Compose directory before setup. You can also run <code>akasha services install --compose-dir PATH</code> later.</p>
+          <p>If the service is already running, open the terminal interface with <code>akasha tui</code>. Otherwise, use <code>akasha up</code> to start the service and check its status.</p>
+          <pre><code>akasha up
+akasha tui</code></pre>
           <p>If you have the desktop app (Akasha UI), launch it; it connects to the daemon on port 3876 (configurable via <code>AKASHA_PORT</code>).</p>
         </article>
 
@@ -388,10 +403,11 @@ akasha router show MODEL # Ollama model info</code></pre>
           <h3>Plugins</h3>
           <pre><code>akasha plugin list      # List installed plugins
 akasha plugin reload    # Reload plugins (no daemon restart)
-akasha plugin install PATH   # Install from directory
+akasha plugin install --catalog ID  # Requires a published WASM binary
+akasha plugin install PATH   # Install from a local directory
 akasha plugin uninstall ID  # Uninstall by id
-akasha plugin catalog   # Bundled / local catalog of available plugins</code></pre>
-          <p>The <a href="plugins.html">Plugins</a> page on this site lists the community catalog from the <a href="https://github.com/azerothl/Akasha_plugins" target="_blank" rel="noopener">Akasha_plugins</a> repository (always up to date with <code>main</code>). Use <code>akasha plugin install</code> with a local path or follow each plugin’s README.</p>
+akasha plugin catalog   # Read the local catalog, which may be empty</code></pre>
+          <p>The <a href="plugins.html">Plugins page</a> lists source directories. If a directory has no <code>plugin.wasm</code>, build it before installing from a local path. To see the remote catalog used by your daemon, request <code>GET /api/plugins/catalog</code>.</p>
           <h3>Docker services (optional)</h3>
           <p>Requires Docker and the <strong>akasha-models</strong> compose folder. Set <code>AKASHA_MODELS_DIR</code> to that directory, or pass <code>--compose-dir</code>.</p>
           <pre><code>akasha services install [--ollama] [--voice] [--bitnet] [--all] [--compose-dir PATH]
@@ -411,8 +427,9 @@ akasha schedule from-nl "Every morning at 7:30, send a Telegram brief"
 akasha migrate openclaw preview --source-dir PATH</code></pre>
           <p>See <a href="#hermes-mcp">MCP runtime</a> for validate, probe, status, start and stop.</p>
           <h3>Update</h3>
-          <pre><code>akasha update check    # Check for a new version; prints download URL if available
-akasha update install   # Windows uses the updater in v0.12.1. macOS and Linux open the release page.</code></pre>
+          <pre><code>akasha update check
+akasha update install</code></pre>
+          <p>See <a href="#update-api">platform instructions</a> before installing an update.</p>
         </article>
 
         <article class="docs-article" id="safety-queue">
@@ -470,8 +487,8 @@ akasha task queue clear &lt;task_id&gt;</code></pre>
         </article>
 
         <article class="docs-article" id="code-studio">
-          <h2>Code Studio &amp; swarm MVP</h2>
-          <p>Akasha v0.12.1 can launch Code Studio from its module catalog. To run the separate Studio development server, start the Akasha daemon and clone the Studio repository:</p>
+          <h2>Code Studio and parallel workers</h2>
+          <p>Launch Code Studio from the Akasha module catalog. For development, start the Akasha service and run the following commands in a terminal.</p>
           <pre><code>git clone https://github.com/azerothl/akasha-code-studio
 cd akasha-code-studio
 npm install
@@ -494,15 +511,14 @@ npm run dev</code></pre>
         <article class="docs-article" id="companion">
           <h2>Companion (ESP32)</h2>
           <p>
-            <strong>Akasha Companion</strong> is a voice-first Freenove FNK0104B thin client: avatar on the TFT, MEMS mic → daemon STT, reply → TTS on the speaker.
-            Text and image are secondary surfaces. Conversational STT/TTS stay on the daemon (<code>/api/voice/*</code>).
+            Akasha Companion is an experimental voice client for the Freenove FNK0104B. The ESP32 records your question and plays the reply. Akasha handles speech recognition and synthesis through <code>/api/voice/*</code>.
           </p>
           <ul>
             <li>The daemon provides the Companion API. Build and flash the experimental ESP32 firmware separately using the Companion repository.</li>
             <li>Use a trusted LAN. Bind the daemon to its private LAN address and use a firewall to restrict access to the Companion. Binding to <code>0.0.0.0</code> exposes the entire daemon HTTP API on every IPv4 interface. Keep the port off the public internet.</li>
             <li>Set a strong <code>AKASHA_COMPANION_PAIR_SECRET</code> before enabling LAN access. Pair each device to obtain its own token.</li>
             <li>Configure STT/TTS in <code>voice_router.yaml</code>.</li>
-            <li>Optional pairing / snapshot / hands-free VAD via <code>/api/companion/*</code>.</li>
+            <li>After pairing, you can use the Companion API for snapshots and hands-free voice detection.</li>
           </ul>
           <p>
             Full guide (flash, secrets, gestures, VAD):
@@ -903,7 +919,8 @@ allowed_web_domains: ["*"]
 allowed_skill_install_hosts: ["github.com", "gitlab.com", "raw.githubusercontent.com"]
 browser_enabled: true
 browser_allowed_domains: ["*"]</code></pre>
-          <p>Brave search: <code>akasha vault set brave_api_key …</code> then set <code>web_search_enabled: true</code>. For vault-injected env on a single command, the agent may use <code>TOOL: run_command VAULT:my_key=ENV_NAME …</code> (see engine docs). Skills that need extra binaries add their commands to <code>allowed_commands</code> automatically on install.</p>
+          <p>To enable Brave search, run <code>akasha vault set brave_api_key</code> and enter the key when prompted. Set <code>web_search_enabled: true</code> in the policy.</p>
+          <p>To give a single command access to a secret, the agent can use <code>TOOL: run_command VAULT:my_key=ENV_NAME ...</code>. Akasha reads <code>my_key</code> from the vault and sets <code>ENV_NAME</code> for that command only. Check <code>allowed_commands</code> before using a skill that calls an external program.</p>
         </article>
 
         <!-- Channels -->
@@ -938,13 +955,13 @@ browser_allowed_domains: ["*"]</code></pre>
 
           <h3>LLM &amp; chat behaviour</h3>
           <ul>
-            <li><code>AKASHA_MAX_RESPONSE_TOKENS</code> — Max tokens per chat completion (default <strong>4096</strong>).</li>
+            <li><code>AKASHA_MAX_RESPONSE_TOKENS</code> sets the response budget. The default is 4096 tokens in chat or 8192 for Code Studio disk tasks.</li>
             <li><code>AKASHA_MAX_CONTEXT_TOKENS</code> — Token budget before short-term history compaction (default <strong>8192</strong>).</li>
             <li><code>AKASHA_SYSTEM_TASK_MAX_TOKENS</code> — Max tokens for system tasks (summaries, extraction). Default <strong>4096</strong>; raise to <strong>8192</strong> if “thinking” models return empty outputs.</li>
             <li><code>AKASHA_LLM_TIMEOUT_SECS</code> — Total LLM call timeout (default <strong>300</strong>). First load of the embedded model can be slow—increase if needed.</li>
             <li><code>AKASHA_LLM_STREAM_IDLE_SECS</code> — Max gap between stream chunks (default <strong>60</strong>).</li>
             <li><code>AKASHA_LLM_FIRST_CHUNK_SECS</code> — Max wait for the <em>first</em> chunk (embedded model load); defaults to <code>min(300, AKASHA_LLM_TIMEOUT_SECS)</code>.</li>
-            <li><code>AKASHA_MAX_TOOL_ROUNDS</code> — Agent tool loop iterations per reply (default <strong>10</strong>).</li>
+            <li><code>AKASHA_MAX_TOOL_ROUNDS</code> sets the initial tool round limit in chat. It defaults to 10. Code Studio disk tasks have a separate budget.</li>
             <li><code>AKASHA_EMBEDDED_MODEL</code> — Embedded backend id (e.g. <code>qwen3_0_6b</code>; build-dependent).</li>
             <li><code>OLLAMA_HOST</code> — Ollama base URL (default <code>http://localhost:11434</code>) if not in <code>llm_router.yaml</code>.</li>
           </ul>
@@ -987,7 +1004,6 @@ browser_allowed_domains: ["*"]</code></pre>
 
           <h3>Debug &amp; power users</h3>
           <ul>
-            <li><code>AKASHA_AGENT_DEBUG=1</code> — Verbose agent logging.</li>
             <li><code>AKASHA_LOG_LLM_RESPONSE=1</code> — Log full LLM text at info level.</li>
             <li><code>AKASHA_TOOLS_JOURNAL_PATH</code> — Append-only log path for file write tool calls.</li>
             <li><code>AKASHA_PLAYWRIGHT_RUNNER</code> — Path to Playwright runner for browser automation.</li>
@@ -1017,9 +1033,10 @@ browser_allowed_domains: ["*"]</code></pre>
         <!-- Skills usage -->
         <article class="docs-article" id="skills-usage">
           <h2>Using Skills</h2>
-          <p>Ask the agent in chat to install a skill from a URL, e.g. “Install the calculator skill from https://github.com/azerothl/Akasha_skills/tree/main/skills/calculator.” The agent will download it and reload skills.</p>
-          <p>To allow other hosts (GitLab, custom HTTPS), edit <code>tools_policy.yaml</code> in the data_dir and set <code>allowed_skill_install_hosts</code> (e.g. <code>["*"]</code> for any HTTPS).</p>
-          <p>If you add or change skill files manually in the data_dir, type <code>/skills reload</code> in the chat to reload without restarting the daemon.</p>
+          <p>Review the skill instructions before installing. Paste an install command into the desktop or terminal chat, then use <code>/skills list</code> to check the result.</p>
+          <pre><code>/skills install https://raw.githubusercontent.com/azerothl/Akasha_skills/main/skills/calculator/SKILL.md</code></pre>
+          <p>For a host outside GitHub, add its domain to <code>allowed_skill_install_hosts</code> in <code>tools_policy.yaml</code>.</p>
+          <p>To install manually, copy the folder containing <code>SKILL.md</code> into <code>data_dir/skills/</code> and type <code>/skills reload</code> in chat.</p>
           <div class="callout callout-tip">
             <span class="callout-icon">💡</span>
             <div class="callout-body">Browse the <a href="skills.html">Skills Library</a> for install URLs and descriptions.</div>
@@ -1086,6 +1103,7 @@ When the user asks for X, use the tools A and B. Return the result in format …
                 <tr><td><code>/plugins</code></td><td>Installed plugins.</td></tr>
                 <tr><td><code>/reload</code></td><td>Reload plugins without daemon restart.</td></tr>
                 <tr><td><code>/skills</code>, <code>/skills list</code></td><td>Installed skills (name + description).</td></tr>
+                <tr><td><code>/skills install &lt;url&gt;</code></td><td>Install a skill from an allowed URL.</td></tr>
                 <tr><td><code>/skills reload</code></td><td>Rescan skill folders after add/edit.</td></tr>
                 <tr><td><code>/skills uninstall &lt;name&gt;</code></td><td>Remove a skill by id.</td></tr>
                 <tr><td><code>/restart</code></td><td>Restart daemon (when using the supervisor).</td></tr>
@@ -1159,7 +1177,7 @@ akasha worktree remove &lt;repo&gt; &lt;path&gt;</code></pre>
             <li><strong>Skills</strong> — <a href="https://github.com/azerothl/Akasha_skills" target="_blank" rel="noopener">Akasha_skills</a> (gallery + <code>skills.json</code> synced to this site).</li>
             <li><strong>Plugins</strong> — <a href="https://github.com/azerothl/Akasha_plugins" target="_blank" rel="noopener">Akasha_plugins</a> + WASM install under your data directory.</li>
             <li><strong>Code Studio</strong> — <a href="https://github.com/azerothl/akasha-code-studio" target="_blank" rel="noopener">akasha-code-studio</a> web cockpit for project tasks (see <code>docs/OPERATOR_COCKPIT.md</code> in that repo).</li>
-            <li><strong>Experimental local inference</strong> — <a href="https://github.com/azerothl/Rbitnet/issues">Rbitnet</a> is available for evaluation. Production performance and native GPU support remain unqualified.</li>
+            <li>The <a href="#rbitnet">Rbitnet integration</a> is experimental. You can try it on CPU or a compatible NVIDIA GPU on Windows. The availability of a CUDA package does not establish production readiness.</li>
           </ul>
           <p>When importing settings from another assistant, prefer <code>akasha config validate</code> and the vault for secrets — never commit API keys to this static site.</p>
         </article>
@@ -1176,7 +1194,13 @@ akasha worktree remove &lt;repo&gt; &lt;path&gt;</code></pre>
         <!-- Update API -->
         <article class="docs-article" id="update-api">
           <h2>Update API</h2>
-          <p>The daemon checks the following endpoint on startup and every 12 hours.</p>
+          <p>Run <code>akasha update check</code> to check now. With automatic checks enabled, the service checks at startup and every 24 hours. You decide when to install an update.</p>
+          <h3>Windows</h3>
+          <p>Installations with the Windows updater use a separate update feed. To update from the terminal, close the desktop app, run <code>akasha update install</code> and confirm. The updater restarts the service if it was running.</p>
+          <h3>Linux and macOS</h3>
+          <p>In v0.13.4, the desktop app can download the archive for your processor and check its size and SHA-256 digest. Extract the verified ZIP and run setup manually. The CLI command <code>akasha update install</code> opens the release page when a newer version is available.</p>
+          <h3>Public version feed</h3>
+          <p>Portable installations use this endpoint to find the latest stable version. Request <code>GET /api/update/status</code> on your local service to read its update status.</p>
           <pre><code>GET https://azerothl.github.io/Akasha_app/api/latest.json</code></pre>
           <h3>Response format</h3>
           <pre><code>{
@@ -1189,7 +1213,6 @@ akasha worktree remove &lt;repo&gt; &lt;path&gt;</code></pre>
 }</code></pre>
           <h3>Version comparison</h3>
           <p>Akasha uses semantic versioning (<a href="https://semver.org" target="_blank" rel="noopener">semver</a>). The daemon reports an available update when the response version is newer than the installed version.</p>
-          <p>Run <code>akasha update check</code> to see if a newer version is available; the command prints the download link.</p>
         </article>
 
         <!-- Contributing -->

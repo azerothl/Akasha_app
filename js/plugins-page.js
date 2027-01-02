@@ -1,4 +1,4 @@
-/* Akasha — Plugins catalog (loads JSON from Akasha_plugins via jsDelivr) */
+/* Akasha — Plugins catalog (GitHub raw with a jsDelivr fallback) */
 (function () {
   const PRIMARY =
     'https://raw.githubusercontent.com/azerothl/Akasha_plugins/main/plugins.json';
@@ -55,7 +55,7 @@
     const plugins = data.plugins || [];
     const count = data.count != null ? data.count : plugins.length;
     if (metaEl) {
-      metaEl.innerHTML = `${esc(count)} plugin(s) in catalog · generated <time datetime="${esc(data.generated_at || '')}">${esc(data.generated_at || '')}</time> · data from <a href="https://github.com/azerothl/Akasha_plugins" target="_blank" rel="noopener">Akasha_plugins</a> (<code>main</code>)`;
+      metaEl.innerHTML = `${esc(count)} plugins · generated <time datetime="${esc(data.generated_at || '')}">${esc(data.generated_at || '')}</time> · data from <a href="https://github.com/azerothl/Akasha_plugins" target="_blank" rel="noopener">Akasha_plugins</a> (<code>main</code>)`;
     }
     setStatus('', false);
     if (!gridEl) return;
@@ -70,7 +70,7 @@
       const perms = (p.permissions || []).length
         ? `<p class="plugin-line"><strong>Permissions:</strong> ${esc((p.permissions || []).join(', '))}</p>`
         : '';
-      const tools = (p.entry_tools || []).join(', ') || (p.sidecar ? 'Sidecar channel' : '—');
+      const tools = (p.entry_tools || []).join(', ') || (p.sidecar || p.category === 'channels' ? 'Sidecar channel' : '—');
       const wasm = p.wasm_sha256
         ? `<p class="plugin-line"><strong>WASM SHA256:</strong> <code title="${esc(p.wasm_sha256)}">${esc(
             String(p.wasm_sha256).slice(0, 14)

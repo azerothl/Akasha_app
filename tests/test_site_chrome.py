@@ -1,5 +1,7 @@
 """Offline smoke tests for the GitHub Pages layout. Requires Playwright + Chromium."""
+import json
 import os
+from datetime import date
 import re
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
@@ -59,7 +61,8 @@ def check_zoom(page, count):
 
 
 def smoke(browser, width):
-    page = browser.new_page(viewport={"width": width, "height": 850}, locale="en-US")
+    page = browser.new_page(viewport={"width": width, "height": 850}, locale="en-US",
+                            timezone_id="America/Los_Angeles")
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.route("**/*", static_site)
@@ -92,12 +95,25 @@ def smoke(browser, width):
             page.locator('.docs-sidebar [data-target="installation"]').click()
             expect(page.locator("#installation")).to_be_visible()
         if name == "releases":
-            expect(page.locator(".release-asset-btn").first).to_have_attribute(
-                "href", re.compile("^https://github.com/")
-            )
+            latest = json.loads((ROOT / "api/latest.json").read_text(encoding="utf-8"))
+            prefix = f"https://github.com/azerothl/Akasha_app/releases/download/{latest['version']}/"
+            assets = page.locator(".release-asset-btn")
+            expect(assets.first).to_have_attribute("href", re.compile("^" + re.escape(prefix)))
+            urls = assets.evaluate_all("links => links.map(link => link.href)")
+            assert len(urls) == len(set(urls))
+            assert prefix + "akasha-ui-macos.zip" not in urls
+            for arch in ("x86_64", "aarch64"):
+                assert prefix + f"akasha-ui-macos-{arch}.zip" in urls
+            assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+            release = date.fromisoformat(latest["release_date"])
+            expect(page.locator(".release-date").first).to_contain_text(f"{release:%B} {release.day}, {release.year}")
         if name == "skills":
             expect(page.locator("#skill-search")).to_have_attribute("placeholder", "Rechercher une compétence…")
             expect(page.locator(".skill-card .skill-desc").first).to_be_attached()
+            page.locator("#skill-search").fill("calculator")
+            expect(page.locator(".skill-copy-prompt").first).to_have_attribute(
+                "data-prompt", re.compile(r"^/skills install https://.+/calculator/SKILL[.]md$")
+            )
         switch(page, "en")
         assert parse_qs(urlsplit(page.url).query) == {"keep": ["1"], "lang": ["en"]}
         if name == "docs":
@@ -105,7 +121,7 @@ def smoke(browser, width):
             assert urlsplit(page.url).fragment == "installation"
             expect(page.locator("#installation")).to_be_visible()
         if name == "index":
-            expect(page.locator(".hero-title")).to_contain_text("Assistant Stack")
+            expect(page.locator(".hero-title")).to_contain_text("Your local AI assistant")
         if name != "privacy":
             expect(page.locator(".nav-links a").first).to_have_text("Home")
         assert page.evaluate("localStorage.getItem('akasha.lang')") == "en"
